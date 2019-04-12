@@ -13,6 +13,18 @@
 
 ## Technologies
 
+### MDSD 2019
+
+(Gradually replaced with updated content)
+
+* Eclipse basics
+* EGit
+* [EMF](2018_emf) (incl. advanced topics)
+* [VIATRA Query](2019_vql)
+* Sirius
+* Xtext
+* M2M (VIATRA)
+
 ### MDSD 2018
 
 * [Eclipse basics](2016_eclipse_basics)
