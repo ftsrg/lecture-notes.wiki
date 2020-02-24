@@ -13,6 +13,10 @@
 
 ## Technologies
 
+### MDSD 2020
+
+* [Eclipse basics](2016_eclipse_basics)
+
 ### MDSD 2019
 
 (Gradually replaced with updated content)
