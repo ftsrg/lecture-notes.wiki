@@ -17,7 +17,7 @@
 
 (Gradually replaced with updated content)
 
-* Eclipse basics
+* [Eclipse basics](2016_eclipse_basics)
 * EGit
 * [EMF](2018_emf) (incl. advanced topics)
 * [VIATRA Query](2019_vql)
