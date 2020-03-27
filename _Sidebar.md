@@ -5,6 +5,7 @@
 * [Eclipse basics](2016_eclipse_basics)
 * [EMF](2018_emf) (incl. advanced topics)
 * [VIATRA Query](2020_vql)
+* [Sirius](2016_sirius)
 
 ### MDSD 2019
 
