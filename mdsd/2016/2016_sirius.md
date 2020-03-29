@@ -202,7 +202,7 @@ Creating Edges
 1. Set its connection start precondition to [preSource.oclIsTypeOf(Entity)/].
 1. Set its connection end precondition to [preTarget.oclIsTypeOf(Entity)/].
 1. Add an External Java Action operation under the Begin element (right click on the Begin element -> New Extension -> External Java Action)
-      1. Set uts Id to `relationJavaAction`
+      1. Set its Id to `relationJavaAction`.
       1. Set its Java Action Id to `hu.bme.mit.mdsd.erdiagram.design.CreateRelationOperation`.
       1. Add parameters: source, target (right click on the External Java Action -> New -> External Java Action Parameter)
          * Set their properties:
