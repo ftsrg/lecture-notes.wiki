@@ -212,6 +212,7 @@ Creating Edges
       ![Create Relation between Entities](mdsd/2016/sirius/relation_edge_create.png)
       
       1. Open the plugin.xml of the project (or the manifest file).
+      1. Add `hu.bme.mit.mdsd.erdiagram` as a dependency in the Dependencies page.
       1. Switch to the extensions tab.
       1. Add a new extension: `org.eclipse.sirius.externalJavaAction`.
       1. Add a new java action under the extension if it is missing.
@@ -253,7 +254,14 @@ public class CreateRelationOperation implements IExternalJavaAction {
 	}
 }
 ```
-
+          1. Use CTRL+SHIFT+O to add the missing imports:
+```java
+import hu.bme.mit.mdsd.erdiagram.Entity;
+import hu.bme.mit.mdsd.erdiagram.EntityRelationDiagram;
+import hu.bme.mit.mdsd.erdiagram.ErdiagramFactory;
+import hu.bme.mit.mdsd.erdiagram.Relation;
+import hu.bme.mit.mdsd.erdiagram.RelationEnding;
+```
 _Note_: the added parameters can be reached in the `parameters` map.
 		
 ![Extension points](mdsd/2016/sirius/extensionpoint.png)
