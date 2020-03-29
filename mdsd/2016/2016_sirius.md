@@ -176,7 +176,7 @@ Create a `section` under the layer, this will represent a section on the **Palet
 
    ![Create Entity](mdsd/2016/sirius/create_entity.png)
 
-[Watch the video](https://web.microsoftstream.com/video/9ed2fcf7-6741-434d-8283-7c23d3a76fe1)
+[Watch the video](https://web.microsoftstream.com/video/ac2f0c2a-daed-4a07-86b6-5923d057d5ba)
 
 ### Create Attributes
 
