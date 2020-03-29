@@ -142,6 +142,7 @@ Create a `section` under the layer, this will represent a section on the **Palet
 ### Create Entities
    
 1. Add a _Node Creation_ (right click on Section -> New Element Creation -> Node Creation).
+1. Set the `Id` field of the Node Creation to `Entity`, and field to `EntityNode`.
 1. Under the green arrow with the begin label, we can define an operation sequence to be executed.
 1. Create a new _change context_ and change the context to the container with the `var:container` expression.
 1. Create a new instance operation (right click on Begin -> New Operation -> Create Instance).
