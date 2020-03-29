@@ -120,9 +120,9 @@ Similarly you can define an `InheritanceEdge` between entities with an `isA` rel
       ![RelationEdge](mdsd/2016/sirius/relation-edge.png)
 
 1. By default, a simple style is provided for the edge, but define additional conditional styles based on the multiplicity of a relation:
-      * `[leftRelationEnding.multiplicity.toString() = 'One' and rightRelationEnding.multiplicity.toString() = 'Many'/]`
-      * `[leftRelationEnding.multiplicity.toString() = 'Many' and rightRelationEnding.multiplicity.toString() = 'One'/]`
-      * `[leftRelationEnding.multiplicity.toString() = 'Many' and rightRelationEnding.multiplicity.toString() = 'Many'/]`
+      * `[leftEnding.multiplicity.toString() = 'One' and rightEnding.multiplicity.toString() = 'Many'/]`
+      * `[leftEnding.multiplicity.toString() = 'Many' and rightEnding.multiplicity.toString() = 'One'/]`
+      * `[leftEnding.multiplicity.toString() = 'Many' and rightEnding.multiplicity.toString() = 'Many'/]`
 
 1. Change the ending of the edges based on the multiplicity (inside properties of an edge style, check the decorators tab)
    
