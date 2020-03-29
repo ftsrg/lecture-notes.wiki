@@ -27,7 +27,7 @@ Setup the laboratory
 
    _Note: Window -> Open perspective -> Other... -> Modeling_
 
-[Watch the video](https://web.microsoftstream.com/video/d5438982-94aa-4665-b802-6a39f2e37d83)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/d5438982-94aa-4665-b802-6a39f2e37d83)
 
 Viewpoint specificiation
 --------------------------------------------------------
@@ -44,7 +44,7 @@ Viewpoint specificiation
     The default layer is automatically created under the diagram representation. Layers can be switch on and off while using the diagram editor. We will use only the default one.
    ![Layer added](mdsd/2016/sirius/layer.png)
 
-[Watch the video](https://web.microsoftstream.com/video/31fd940f-f84a-4722-ac1b-b69d739317ed)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/31fd940f-f84a-4722-ac1b-b69d739317ed)
 
 Visualizing objects
 -------------------
@@ -60,7 +60,7 @@ Under the default layer:
 1. Define a style for the Node (right click on the Node -> New Style -> Square). You can change its properties if you want (e.g.: light blue color, disable icon). Also note the label expression is `feature:name` by default.
    ![Entity + Style added](mdsd/2016/sirius/style.png)
 
-   [Watch the video](https://web.microsoftstream.com/video/35307d89-13fb-44a9-bc63-9ead57055f4a)
+   [▶  Watch the video  ▶](https://web.microsoftstream.com/video/35307d89-13fb-44a9-bc63-9ead57055f4a)
 
 1. Create a Node diagram element and set its domain class to `Attribute` and set its semantic candidate expression to `[entities.attributes->addAll(temporalAttributes)/]`. Id can be `AttributeNode`.
    _Note_: inside the square brackets you can Acceleo expressions - [Acceleo](http://www.acceleo.org/doc/obeo/en/acceleo-2.6-reference.pdf).
@@ -79,7 +79,7 @@ Under the default layer:
 
 Try it out
 
-[Watch the video](https://web.microsoftstream.com/video/38313a5d-23b7-4057-9837-963c7eb57fd6)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/38313a5d-23b7-4057-9837-963c7eb57fd6)
 
 ----------
 
@@ -89,7 +89,7 @@ Try it out
 1. Create a new representation as shown on the next figure. Name it as you want and a new editor will open showing the entities and attributes as nodes.
 
    ![New representation](mdsd/2016/sirius/create-representation.png)
-[Watch the video](https://web.microsoftstream.com/video/59614474-26bb-42e3-b0f4-e7a7393a139b)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/59614474-26bb-42e3-b0f4-e7a7393a139b)
 
 
 Visualizing edges
@@ -107,7 +107,7 @@ Visualizing edges
    
    ![Relation Based Edge added](mdsd/2016/sirius/relation_based.png)
 
-[Watch the video](https://web.microsoftstream.com/video/00348641-bc39-46fd-be41-b030781bcc51)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/00348641-bc39-46fd-be41-b030781bcc51)
 
 ### Display inheritance relation
 
@@ -115,7 +115,7 @@ Similarly you can define an `InheritanceEdge` between entities with an `isA` rel
 
 ![Inheritance Edge](mdsd/2016/sirius/inheritance-edge.png)
 
-[Watch the video](https://web.microsoftstream.com/video/34f3505c-0303-4da4-bcd7-6a75a2856aa8)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/34f3505c-0303-4da4-bcd7-6a75a2856aa8)
 
 ### Display connections between entities based on the relation objects
    
@@ -140,7 +140,7 @@ Similarly you can define an `InheritanceEdge` between entities with an `isA` rel
    
    ![Element Based Edge added](mdsd/2016/sirius/element_based.png)
 
-[Watch the video](https://web.microsoftstream.com/video/74c1a66a-35f8-4b10-9db9-c48b54c62398)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/74c1a66a-35f8-4b10-9db9-c48b54c62398)
 
 At this point we have a fully featured view of our model (except, we can't see the name of the relation endings only the name of the relation:
 ![An entity relation diagram](mdsd/2016/sirius/erdiagram.png)
@@ -148,7 +148,7 @@ At this point we have a fully featured view of our model (except, we can't see t
 And we can fold entities, e.g. Person:
 ![Person collasped](mdsd/2016/sirius/erdiagram-collapsed.png)
 
-[Watch the video](https://web.microsoftstream.com/video/9ed2fcf7-6741-434d-8283-7c23d3a76fe1)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/9ed2fcf7-6741-434d-8283-7c23d3a76fe1)
 
 Creating Objects
 ----------------
@@ -176,7 +176,7 @@ Create a `section` under the layer, this will represent a section on the **Palet
 
    ![Create Entity](mdsd/2016/sirius/create_entity.png)
 
-[Watch the video](https://web.microsoftstream.com/video/ac2f0c2a-daed-4a07-86b6-5923d057d5ba)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/ac2f0c2a-daed-4a07-86b6-5923d057d5ba)
 
 ### Create Attributes
 
@@ -190,7 +190,7 @@ _Note_: you can change the display name of the tool with the _Label_ property.
 
 _Note_: **removing** and element also works by default by pressing the _del_ button after selecting an element. You can override this behavior by creating a _Delete Element_ under the section.
 
-[Watch the video](https://web.microsoftstream.com/video/5691feb8-a2e2-4c9c-b3e5-a7ab45b76380)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/5691feb8-a2e2-4c9c-b3e5-a7ab45b76380)
 
 Creating Edges
 ----------------
@@ -213,7 +213,7 @@ Creating Edges
 
    ![Create Edge between Attibute and Entity](mdsd/2016/sirius/attribute_edge_create.png)
 
-[Watch the video](https://web.microsoftstream.com/video/35d892bd-0161-4c6b-a9df-6604efe1cfa7)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/35d892bd-0161-4c6b-a9df-6604efe1cfa7)
 
 ### Create edge between Entities (using Java Code)
 
@@ -288,11 +288,11 @@ _Note_: the added parameters can be reached in the `parameters` map.
 		
 ![Extension points](mdsd/2016/sirius/extensionpoint.png)
 
-[Watch the video](https://web.microsoftstream.com/video/a19fa285-a7c7-4036-80bf-8d65edb71125)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/a19fa285-a7c7-4036-80bf-8d65edb71125)
 
 To try it out close the runtime eclipse and import the `*.design` project from the runtime workspace into the host Eclipse. Then start the runtime Eclipse again. This will install the plugin to the runtime Eclipse and the Relation edge creating should work.
 
-[Watch the video](https://web.microsoftstream.com/video/350e8d54-3a28-45ce-b81f-9813481c3370)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/350e8d54-3a28-45ce-b81f-9813481c3370)
 
 Bonus: Validation
 ----------
