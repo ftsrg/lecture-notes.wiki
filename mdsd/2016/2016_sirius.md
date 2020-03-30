@@ -30,6 +30,9 @@ Setup the laboratory
 [▶  Watch the video  ▶](https://web.microsoftstream.com/video/d5438982-94aa-4665-b802-6a39f2e37d83)
 
 
+c
+<video src="https://web.microsoftstream.com/embed/video/d5438982-94aa-4665-b802-6a39f2e37d83" poster="mdsd/2016/sirius/logo_Sirius.png" width="320" height="200" controls preload></video>
+c
 
 
 Viewpoint specificiation
