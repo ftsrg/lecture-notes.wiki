@@ -29,13 +29,7 @@ Setup the laboratory
 
 [▶  Watch the video  ▶](https://web.microsoftstream.com/video/d5438982-94aa-4665-b802-6a39f2e37d83)
 
-<!-- blank line -->
-<figure class="video_container">
-  <iframe src="https://www.youtube.com/embed/enMumwvLAug" frameborder="0" allowfullscreen="true"> </iframe>
-</figure>
-<!-- blank line -->
 
-<iframe width="640" height="360" src="https://web.microsoftstream.com/embed/video/350e8d54-3a28-45ce-b81f-9813481c3370?autoplay=false&amp;showinfo=true" allowfullscreen style="border:none;"></iframe>
 
 
 Viewpoint specificiation
