@@ -28,10 +28,6 @@ Setup the laboratory
    _Note: Window -> Open perspective -> Other... -> Modeling_
 
 [▶  Watch the video  ▶](https://web.microsoftstream.com/video/d5438982-94aa-4665-b802-6a39f2e37d83)
-A
-  <video controls="true" allowfullscreen="true" poster="mdsd/2016/sirius/logo_Sirius.png">
-  </video>
-B
 
 Viewpoint specificiation
 --------------------------------------------------------
