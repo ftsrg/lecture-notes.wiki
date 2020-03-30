@@ -28,12 +28,13 @@ Setup the laboratory
    _Note: Window -> Open perspective -> Other... -> Modeling_
 
 [▶  Watch the video  ▶](https://web.microsoftstream.com/video/d5438982-94aa-4665-b802-6a39f2e37d83)
-
-
-c
-<video src="https://web.microsoftstream.com/embed/video/d5438982-94aa-4665-b802-6a39f2e37d83" poster="mdsd/2016/sirius/logo_Sirius.png" width="320" height="200" controls preload></video>
-c
-
+A
+  <video controls="true" allowfullscreen="true" poster="mdsd/2016/sirius/logo_Sirius.png">
+    <source src="path/to/video.mp4" type="video/mp4">
+    <source src="path/to/video.ogg" type="video/ogg">
+    <source src="path/to/video.webm" type="video/webm">
+  </video>
+B
 
 Viewpoint specificiation
 --------------------------------------------------------
