@@ -30,9 +30,6 @@ Setup the laboratory
 [▶  Watch the video  ▶](https://web.microsoftstream.com/video/d5438982-94aa-4665-b802-6a39f2e37d83)
 A
   <video controls="true" allowfullscreen="true" poster="mdsd/2016/sirius/logo_Sirius.png">
-    <source src="path/to/video.mp4" type="video/mp4">
-    <source src="path/to/video.ogg" type="video/ogg">
-    <source src="path/to/video.webm" type="video/webm">
   </video>
 B
 
