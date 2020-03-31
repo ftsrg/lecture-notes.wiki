@@ -40,7 +40,8 @@ Create an Xtext language without existing AST metamodel
 
 	The ```generate``` keyword is responsible for generating the AST metamodel (more precisely, DOM metamodel) from the language definition. The metamodel will be expressed in Ecore, where the EPackage name will be _eRDiagramDsl_ and the package _namespace uri_ will be ```http://www.bme.hu/mit/mdsd/erdiagram/text/ERDiagramDsl```. By default, the generated EClasses within the package will be named after the name of the grammar rule that generated them.
 
-1. Entry rule.
+
+1. Defining the entry rule.
 
 	Each Xtext language is built up from [context-free grammar](https://en.wikipedia.org/wiki/Context-free_grammar) rules. The entry (or main) rule, responsible for describing the structure of the entire text file, is the first defined rule. In our case, the ```ERDiagram``` rule will serve as the main rule:
 	
@@ -71,6 +72,7 @@ Create an Xtext language without existing AST metamodel
 	
 	_Note: by default, ```ruleName``` will also be the type of the objects held by the containment reference, because the generated DOM uses rule names as type names (EClass names). This is possible to override if we want the parsed model to conform to an existing Ecore metamodel (see later)._
 
+
 1. Introducing enumeration rules.
 
 Special enumeration rules can be defined using the ```enum``` keyword. In this example we defined an ```enumeration type``` for representing ER attribute types:
@@ -82,6 +84,7 @@ Special enumeration rules can be defined using the ```enum``` keyword. In this e
 	```
 
 	Such enumeration rules are mapped to EMF enumerations in the generated AST. The key-value pairs are separated by '|' character; each pair consists of an enum literal to be generated, and a keyword to define its concrete syntax.
+
 
 1. Introducing the ```ID``` terminal rule and keywords.
 
@@ -99,6 +102,7 @@ The ```ID``` terminal rule comes from the _Terminals_ language and defines a uni
 	* _attributeName_  ```=``` _ruleName_  -> one data value (described by the called rule) is put into a *single-valued* EAttribute;
 	* _attributeName_ ```+=``` _ruleName_  -> one data value (described by the called rule) is put into a *many-valued* EAttribute
 	* _attributeName_ ```+=``` _ruleName_```*```  -> zero, one or more data values (described by the called rule) are put into a *many-valued* EAttribute.
+
 
 1. Introducing grouped multiplicities and booleans.
 
@@ -143,6 +147,7 @@ Cross-references can be used to reference an _instance_ of a rule applied elsewh
 	If we omit the square brackets (`isA+=Entity` instead of `isA+=[Entity]`), then we will have to apply the rule again starting with the `entity` keyword, defining a **new entity each time**. With the square brackets, we declare that only a cross-reference is needed to a rule instance applied elsewhere: ```[``` _eClass_ `]`.
 	
 	_Note: in this case, 'eClass' equals to a rule name, because the generated AST uses rule names as type names._
+
 
 1. Introducing unordered expressions.
 
@@ -217,6 +222,7 @@ The `&` character defines an unordered list of rules, that is, they can be appli
 		One = 'one' | Many = 'many'
 	;
 	```
+
 
 1. Open the Xtext Syntax Graph View
 
