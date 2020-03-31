@@ -499,11 +499,11 @@ Check out the result.
 Create an Xtext language with existing AST metamodel
 ----------------------------------------------------
 
-You may have noticed the _model_ folder in the Xtext project, which contains a generated ecore and genmodel file. Xtext uses EMF under the hood. Xtext can also work with existing ecore models.
+You may have noticed the _model_ folder in the Xtext project, which contains an ecore and genmodel file generated from the grammar file. Xtext uses EMF under the hood. Xtext can also work with existing ecore models.
 
-To make it work you either generate a new Xtext project along with a new grammar from the existing ecore model or change your grammar at the following two points: (1) instead of `generate` you have to `import` the ecore model and (2) rules must be accompanied with a `returns <existing EClass>`.
+To make it work, we have to generate a new Xtext project along with a new grammar from the existing ecore model or change our grammar at the following two points: (1) instead of `generate` we have to `import` the ecore model and (2) rules must be accompanied with a `returns <existing EClass>`.
 
-In this tutorial, we will generate a new language based on the previously create erdiagram and will highlight the differences.
+In this tutorial, we will generate a new language based on the erdiagram created in the previous laboratory practices and will highlight the differences.
 
 1. Clone and check out any branch from [this repository](https://github.com/FTSRG/mdsd-examples), then import the project with the erdiagram ecore model in it.
 
@@ -515,9 +515,9 @@ In this tutorial, we will generate a new language based on the previously create
 
 	![Select ecore model](mdsd/2016/xtext/select-ecore.png)
 
-1. On the next page, you can give the project name, extension, etc. As for this tutorial you can leave everything on default.
+1. On the next page, we can give the project name, extension, etc. As for this tutorial, we can leave everything on default.
 
-1. You may have to add Xtext nature to the `*.erdiagram` project.
+1. We may have to add Xtext nature to the `*.erdiagram` project.
 
 1. Examine the generated grammar (MyDsl.xtext). Header and entry rule:
 
@@ -534,10 +534,25 @@ In this tutorial, we will generate a new language based on the previously create
 		name=EString
 		'{'
 			('entities' '{' entities+=Entity ( "," entities+=Entity)* '}' )?
-			('relations' '{' relations+=Relation ( "," relations+=Relation)* '}' )?
-			('temporaryAttributes' '{' temporaryAttributes+=Attribute ( "," temporaryAttributes+=Attribute)* '}' )?
-		'}';
+			('relations' '{' relations+=Relation ( "," relations+=Relation)* '}' )?'}' )?
+		'}'
+	;
 	```
+
+	As can be seen, Xtext automatically generates a grammar based on the existing EClasses, their references and their attributes. However, the definition of models according to this generated syntax is cumbersome, therefore it is highly advised to customize it.
+
+Let us examine the new constructions in a rule definition:
+
+	```
+	RuleName returns EClass:
+		{RuleName}
+		...
+	;
+	```
+
+1. The name of the rule does not automatically represent the EClass that is generated during the parsing of the input file. The type of the instantiated object when applying this rule can be specified using the `returns` keyword.
+
+2. Sometimes Xtext can consume rules without object instantiation (this is always denoted by a warning). In order to ensure object creation, the following action has to be added _{RuleName}_.
 
 References
 ==========
