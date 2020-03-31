@@ -270,7 +270,7 @@ Try out the language
 Check out the generated AST
 ---------------------------
 
-1. Create an example file with 'er' extension and fill it with the following content:
+1. Create an example file with *er* extension and fill it with the following content:
 
 	```
 	entity person key id {
@@ -286,7 +286,7 @@ Check out the generated AST
 		numberPlate : string key
 	}
 	
-	many person is related with nullable many car
+	one person is related with nullable many car
 	```
 
 1. Open the file with the Simple Ecore Model Editor.
@@ -306,7 +306,7 @@ To illustrate the difference between containment and cross-references, let us mo
 
 ```
 Entity:
-	'entity' name=ID key=[Attribute] ('isA' isA+=Entity)*
+	'entity' name=ID (key=[Attribute])? ('isA' isA+=Entity)*
 	('{'
 	attributes+=Attribute
 	(',' attributes+=Attribute)*
@@ -368,7 +368,7 @@ Check out the new scoping in our example (Runtime Eclipse, example.er file).
 Validation
 ----------
 
-Static analysis is always required for any language. In this example, we raise an error if a cycle occurs in the inheritance graph of Entitites.
+Static analysis is always required for any language. In this example, we raise an error if a cycle occurs in the inheritance graph of Entities.
 
 1. Open the validator Java file (ERDiagramDslValidator.java).
 	
