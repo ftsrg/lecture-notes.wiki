@@ -305,15 +305,15 @@ See the difference between containment and cross-references
 
 To illustrate the difference between containment and cross-references, let us modify the `isA` reference of the Entity rule by removing the brackets around the referenced Entity rule.
 
-	```
-	Entity:
-		'entity' name=ID key=[Attribute] ('isA' isA+=Entity)*
-		('{'
-		attributes+=Attribute
-		(',' attributes+=Attribute)*
-		'}')?
-	;
-	```
+```
+Entity:
+	'entity' name=ID key=[Attribute] ('isA' isA+=Entity)*
+	('{'
+	attributes+=Attribute
+	(',' attributes+=Attribute)*
+	'}')?
+;
+```
 
 Let us regenerate the infrastructure and try how `isA` references work now. Let us try to define the _driver_ entity the same way as in the previous example. What can we notice?
 
