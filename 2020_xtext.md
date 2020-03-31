@@ -361,9 +361,8 @@ public class ERDiagramDslScopeProvider extends AbstractERDiagramDslScopeProvider
 
 }
 ```
-	
-	This way the scope provider restricts the objects available as endpoints for the _key_ and _isA_ reference of the _Entity_ EClass. The ```Scopes``` class contains static methods to create scope descriptions from a list of EObjects.
-	
+
+This way the scope provider restricts the objects available as endpoints for the _key_ and _isA_ reference of the _Entity_ EClass. The ```Scopes``` class contains static methods to create scope descriptions from a list of EObjects.
 
 1. Check out the new scoping in our example (Runtime Eclipse, example.er file).
 
@@ -397,8 +396,8 @@ public class ERDiagramDslValidator extends AbstractERDiagramDslValidator {
 	
 }
 ```
-	
-	_Note: in a real project much more validation would be needed._
+
+_Note: in a real project much more validation would be needed._
 
 1. Check out in our example (Runtime Eclipse, example.er file).
 
