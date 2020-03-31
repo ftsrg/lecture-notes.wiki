@@ -363,7 +363,7 @@ public class ERDiagramDslScopeProvider extends AbstractERDiagramDslScopeProvider
 
 This way the scope provider restricts the objects available as endpoints for the _key_ and _isA_ reference of the _Entity_ EClass. The ```Scopes``` class contains static methods to create scope descriptions from a list of EObjects.
 
-1. Check out the new scoping in our example (Runtime Eclipse, example.er file).
+Check out the new scoping in our example (Runtime Eclipse, example.er file).
 
 Validation
 ----------
@@ -398,7 +398,7 @@ public class ERDiagramDslValidator extends AbstractERDiagramDslValidator {
 
 _Note: in a real project much more validation would be needed._
 
-1. Check out in our example (Runtime Eclipse, example.er file).
+Check out in our example (Runtime Eclipse, example.er file).
 
 Generate files on build
 -----------------------
@@ -488,13 +488,13 @@ class ERDiagramDslGenerator extends AbstractGenerator {
 }
 ```
 
-	The terminals (« ») for interpolated expression are guillemets. They can be inserted within a template using content assist (Ctrl + Space). 
+The terminals (« ») for interpolated expression are guillemets. They can be inserted within a template using content assist (Ctrl + Space). 
 
-	In the runtime Eclipse, the modification of the example ERDiagram model automatically calls the `doGenerate` method, which generates the _er.sql_ file.
+In the Runtime Eclipse, the modification of the example ERDiagram model automatically calls the `doGenerate` method, which generates the _er.sql_ file.
 
-1. Check out the result.
+Check out the result.
 
-	![Scope Provider](mdsd/2020/xtext/generated-file.png)
+![Scope Provider](mdsd/2020/xtext/generated-file.png)
 
 Create an Xtext language with existing AST metamodel
 ----------------------------------------------------
