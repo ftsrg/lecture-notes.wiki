@@ -7,29 +7,28 @@ homepage: https://eclipse.org/Xtext/
 Install Xtext
 -------------
 
-Xtext is already installed in the provided virtual machine environment. To manually install it into a fresh Eclipse instance, add Xtext 2.11 using the releases update site: http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/
+Xtext is already installed in the provided virtual machine environment. To manually install it into a fresh Eclipse instance, add Xtext 2.20 using the releases update site: http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/
 
-(You can find the link here: https://eclipse.org/Xtext/download.html)
+(You can find the link here for the latest Xtext release: https://eclipse.org/Xtext/download.html)
 
-Click Help > Install New Software and complete with next, next finish.
+Click Help > Install New Software and complete with Next, Next and Finish.
 
 ![Install New Software](mdsd/2016/xtext/install.png)
 
-As you can see, we will need _Xtend_ as well.
+As you can see, we are going to need _Xtend_ as well.
 
 Create an Xtext language without existing AST metamodel
 -------------------------------------------------------
 
 1. Create a new Xtext project. 
 
-	Use the following project name: ```hu.bme.mit.mdsd.erdiagram.text```. Name of the language will be ```hu.bme.mit.mdsd.erdiagram.text.ERDiagramDsl```. It should conform to a fully qualified class name. The file extension will be ```er```.
+	Use the following project name: ```hu.bme.mit.mdsd.erdiagram.text```. Name the language ```hu.bme.mit.mdsd.erdiagram.text.ERDiagramDsl```. It should conform to a fully qualified class name. The file extension should be ```er```.
 	
 	![New project](mdsd/2016/xtext/new-project.png)
 	
-	You can hit finish, or on the next page, you can disable the "Testing support" as we won't need that. This will produce a simple ```Hello``` language with greetings messages. It is worth checking out this language.
+	You can hit Finish, or on the next page, you can disable the "Testing support" as we are not going to need that. As a result, a simple ```Hello``` language is generated with greetings messages. As a first step, it is worth checking out this generated example language.
 
-
-1. Declare our language
+1. Declare our own entity-relationship language.
 
 	```
 	grammar hu.bme.mit.mdsd.erdiagram.text.ERDiagramDsl with org.eclipse.xtext.common.Terminals
@@ -37,14 +36,13 @@ Create an Xtext language without existing AST metamodel
 	generate eRDiagramDSL "http://www.bme.hu/mit/mdsd/erdiagram/text/ERDiagramDsl"
 	```
 	
-	The ```grammar``` keyword declares the name of our language. The ```with``` keyword defines an inheritance from another language. In this case, we inherit from the _Terminals_ language which enables us to use the ```ID``` rule (see later).
+	With the ```grammar``` keyword we can declare the name of our language. The ```with``` keyword defines an inheritance from another language. In this case, our language inherits from the _Terminals_ language, which enables us to use the predefined terminal rules, e.g., ```ID``` and ```INT``` (see later).
 
-	The ```generate``` keyword is responsible for generating the AST metamodel (more precisely, DOM metamodel) from the language definition. The metamodel will be expressed in Ecore, where the EPackage name will be _eRDiagramDsl_ and the package _namespace uri_ will be _http://www.bme.hu/mit/mdsd/erdiagram/text/ERDiagramDsl_. By default, the generated EClasses within the package will be named after the name of the grammar rule that generated them.
-
+	The ```generate``` keyword is responsible for generating the AST metamodel (more precisely, DOM metamodel) from the language definition. The metamodel will be expressed in Ecore, where the EPackage name will be _eRDiagramDsl_ and the package _namespace uri_ will be ```http://www.bme.hu/mit/mdsd/erdiagram/text/ERDiagramDsl```. By default, the generated EClasses within the package will be named after the name of the grammar rule that generated them.
 
 1. Entry rule
 
-	Each Xtext language is built up from context-free grammar rules. The entry (or main) rule, responsible for describing the structure of the entire text file, is the first defined rule. In our case, the ```ERDiagram``` rule will serve as the main rule:
+	Each Xtext language is built up from [context-free grammar](https://en.wikipedia.org/wiki/Context-free_grammar) rules. The entry (or main) rule, responsible for describing the structure of the entire text file, is the first defined rule. In our case, the ```ERDiagram``` rule will serve as the main rule:
 	
 	```
 	ERDiagram:
@@ -53,26 +51,27 @@ Create an Xtext language without existing AST metamodel
 	;
 	```
 	
-	Syntax: _rule name_ ':' ... ';'
+	As can be seen, a rule can be defined with the following syntax: _rule name_ ':' ... ';'
 	
-	This rule states that each file in our syntax consists of one or more ```Entity``` objects and zero or more ```Relation``` objects (rules). The entire model described by such a file will be stored in an EObject of type ```ERDiagram```, and the individual entities and relations will be stored in two containment EReferences of this root object, named _entities_ and _relations_ in this case.
+	This rule states that each file in our syntax consists of one or more ```Entity``` objects and zero or more ```Relation``` objects (rules). The entire model described by such a file will be stored in an EObject of type ```ERDiagram```, and the individual entities and relations will be stored in two *containment* EReferences of this root object, named _entities_ and _relations_ in this case.
 	
-	Some examples with containment references (attributes and cross-references work analogously, as we'll see):
-	* _referenceName_  ```=``` _ruleName_  -> single-valued EReference to hold one contained object described by called rule
-	* _referenceName_ ```+=``` _ruleName_  -> one contained object (described by called rule) put into a many-valued EReference (can hold a list of zero, one or more contained objects)
-	* _referenceName_ ```+=``` _ruleName_```*``` -> zero, one or more contained objects (each described by called rule) put into a many-valued EReference
+	In the following you can see some examples of defining containment references inside a rule (attributes and cross-references work analogously, as we will see):
+	* _referenceName_  ```=``` _ruleName_  -> a *single-valued* containment EReference is defined, which holds one contained object described by the called rule;
+	* _referenceName_ ```+=``` _ruleName_  -> one contained object (described by the called rule) is put into a *many-valued* containment EReference (can hold a list of zero, one or more contained objects);
+	* _referenceName_ ```+=``` _ruleName_```*``` -> zero, one or more contained objects (each described by the called rule) are put into a *many-valued* containment EReference.
+	
+	Note that single-valued EReferences can be defined with the ```=``` operator, whereas many-valued EReferences are defined with the ```+=``` operator.
+	
+	The usage of ```*``` in the last example indicated the multiplicity of the contained objects. Multiplicities can be defined with the following operators:
+	* ``` ``` _(absence of operators)_-> exactly one;
+	* ```*``` -> zero, one or more;
+	* ```+``` -> one or more;
+	* ```?``` -> zero or one.
 	
 	
-	The usage of ```*``` in the last example indicated the multiplicity:
-	* ``` ``` -> exactly one
-	* ```*``` -> zero, one or more
-	* ```+``` -> one or more
-	* ```?``` -> zero or one
-	
-	
-	_Note: by default, 'ruleName' will also be the type of the objects held by the containment reference, because the generated DOM uses rule names as type names (EClass names). This is possible to override if we want the parsed model to conform to an existing Ecore metamodel._
+	_Note: by default, ```ruleName``` will also be the type of the objects held by the containment reference, because the generated DOM uses rule names as type names (EClass names). This is possible to override if we want the parsed model to conform to an existing Ecore metamodel (see later)._
 
-1. Defining an enumeration type for representing ER attribute types:
+1. Defining an ```enumeration type``` for representing ER attribute types:
 
 	```
 	enum AttributeType:
