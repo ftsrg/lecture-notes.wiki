@@ -2,7 +2,7 @@
 
 ![The logo of Xtext](mdsd/2016/xtext/logo.jpg)
 
-homepage: https://eclipse.org/Xtext/
+Homepage: https://eclipse.org/Xtext/
 
 Install Xtext
 -------------
@@ -20,7 +20,7 @@ As you can see, we are going to need _Xtend_ as well.
 Create an Xtext language without existing AST metamodel
 -------------------------------------------------------
 
-1. Create a new Xtext project. 
+1. Creating a new Xtext project. 
 
 	Use the following project name: ```hu.bme.mit.mdsd.erdiagram.text```. Name the language ```hu.bme.mit.mdsd.erdiagram.text.ERDiagramDsl```. It should conform to a fully qualified class name. The file extension should be ```er```.
 	
@@ -28,7 +28,7 @@ Create an Xtext language without existing AST metamodel
 	
 	You can hit Finish, or on the next page, you can disable the "Testing support" as we are not going to need that. As a result, a simple ```Hello``` language is generated with greetings messages. As a first step, it is worth checking out this generated example language.
 
-1. Declare our own entity-relationship language.
+1. Declaring our own entity-relationship language.
 
 	```
 	grammar hu.bme.mit.mdsd.erdiagram.text.ERDiagramDsl with org.eclipse.xtext.common.Terminals
@@ -36,11 +36,11 @@ Create an Xtext language without existing AST metamodel
 	generate eRDiagramDSL "http://www.bme.hu/mit/mdsd/erdiagram/text/ERDiagramDsl"
 	```
 	
-	With the ```grammar``` keyword we can declare the name of our language. The ```with``` keyword defines an inheritance from another language. In this case, our language inherits from the _Terminals_ language, which enables us to use the predefined terminal rules, e.g., ```ID``` and ```INT``` (see later).
+	With the ```grammar``` keyword we can declare the name of our language. The ```with``` keyword defines an inheritance from another language. In this case, our language inherits from the _Terminals_ language, which enables us to use the predefined terminal rules, e.g., ```ID```,```INT``` and ```STRING``` (see later).
 
 	The ```generate``` keyword is responsible for generating the AST metamodel (more precisely, DOM metamodel) from the language definition. The metamodel will be expressed in Ecore, where the EPackage name will be _eRDiagramDsl_ and the package _namespace uri_ will be ```http://www.bme.hu/mit/mdsd/erdiagram/text/ERDiagramDsl```. By default, the generated EClasses within the package will be named after the name of the grammar rule that generated them.
 
-1. Entry rule
+1. Entry rule.
 
 	Each Xtext language is built up from [context-free grammar](https://en.wikipedia.org/wiki/Context-free_grammar) rules. The entry (or main) rule, responsible for describing the structure of the entire text file, is the first defined rule. In our case, the ```ERDiagram``` rule will serve as the main rule:
 	
@@ -55,15 +55,15 @@ Create an Xtext language without existing AST metamodel
 	
 	This rule states that each file in our syntax consists of one or more ```Entity``` objects and zero or more ```Relation``` objects (rules). The entire model described by such a file will be stored in an EObject of type ```ERDiagram```, and the individual entities and relations will be stored in two *containment* EReferences of this root object, named _entities_ and _relations_ in this case.
 	
-	In the following you can see some examples of defining containment references inside a rule (attributes and cross-references work analogously, as we will see):
-	* _referenceName_  ```=``` _ruleName_  -> a *single-valued* containment EReference is defined, which holds one contained object described by the called rule;
+	Containment references in a rule can be defined in the following ways (attributes and cross-references work analogously, as we will see):
+	* _referenceName_  ```=``` _ruleName_  -> one contained object (described by the called rule) is put into the *single-valued* containment EReference;
 	* _referenceName_ ```+=``` _ruleName_  -> one contained object (described by the called rule) is put into a *many-valued* containment EReference (can hold a list of zero, one or more contained objects);
 	* _referenceName_ ```+=``` _ruleName_```*``` -> zero, one or more contained objects (each described by the called rule) are put into a *many-valued* containment EReference.
 	
 	Note that single-valued EReferences can be defined with the ```=``` operator, whereas many-valued EReferences are defined with the ```+=``` operator.
 	
-	The usage of ```*``` in the last example indicated the multiplicity of the contained objects. Multiplicities can be defined with the following operators:
-	* ``` ``` _(absence of operators)_-> exactly one;
+	The usage of ```*``` in the last example indicated the multiplicity of the contained objects. Multiplicities can be defined using the following operators:
+	* ``` ``` _(absence of operator)_-> exactly one;
 	* ```*``` -> zero, one or more;
 	* ```+``` -> one or more;
 	* ```?``` -> zero or one.
@@ -71,7 +71,9 @@ Create an Xtext language without existing AST metamodel
 	
 	_Note: by default, ```ruleName``` will also be the type of the objects held by the containment reference, because the generated DOM uses rule names as type names (EClass names). This is possible to override if we want the parsed model to conform to an existing Ecore metamodel (see later)._
 
-1. Defining an ```enumeration type``` for representing ER attribute types:
+1. Introducing enumeration rules.
+
+Special enumeration rules can be defined using the ```enum``` keyword. In this example we defined an ```enumeration type``` for representing ER attribute types:
 
 	```
 	enum AttributeType:
@@ -79,11 +81,11 @@ Create an Xtext language without existing AST metamodel
 	;
 	```
 
-	We can define enumerable rules which are mapped to an EMF enumeration in the generated AST. It starts with ```enum``` keyword. The key-value pairs are separated by '|' character; each pair consists of an enum literal to be generated, and a keyword to define its concrete syntax.
+	Such enumeration rules are mapped to EMF enumerations in the generated AST. The key-value pairs are separated by '|' character; each pair consists of an enum literal to be generated, and a keyword to define its concrete syntax.
 
-1. 'ID' terminal rule.
+1. Introducing the ```ID``` terminal rule and keywords.
 
-	First version of _Entity_ rule:
+The ```ID``` terminal rule comes from the _Terminals_ language and defines a unique identifier. Additionally, we can define terminals (or keywords) for our language between apostrophe characters. Using the ID terminal rule and additional keywords, let us define the first version of the _Entity_ rule:
 	
 	```
 	Entity:
@@ -91,16 +93,16 @@ Create an Xtext language without existing AST metamodel
 	;
 	```
 	
-	Between apostrophe characters, we can define terminals (or keywords) for our language. The 'ID' terminal rule comes from the _Terminals_ language and defines a unique identifier. An ```Entity``` rule starts with the ```entity``` keyword, then a string conforming to the 'ID' terminal follows, which is stored in a _name_ attribute, and finally an optional ';' terminal character (keyword) concludes the rule. Note the multiplicity indicator '?'.
+	 An ```Entity``` rule starts with the ```entity``` keyword, followed by a string conforming to the ```ID``` terminal rule (which is stored in the _name_ attribute) and finally, an optional ```;``` terminal character (keyword) concludes the rule (note the multiplicity indicator ```?``` after the ```;``` terminal character).
 
-	Note that attribute assignment with a rule uses the same syntax as reference assignment. Some examples with attributes:
-	* _attributeName_  ```=``` _ruleName_  -> single-valued EAttribute to hold one data value described by called rule
-	* _attributeName_ ```+=``` _ruleName_  -> one data value (described by called rule) put into a many-valued EAttribute
-	
+	Note that an attribute assignment in a rule uses the same syntax as a reference assignment. Attributes can be defined in the following ways (note that they are indeed analogous to defining containment EReferences):
+	* _attributeName_  ```=``` _ruleName_  -> one data value (described by the called rule) is put into a *single-valued* EAttribute;
+	* _attributeName_ ```+=``` _ruleName_  -> one data value (described by the called rule) is put into a *many-valued* EAttribute
+	* _attributeName_ ```+=``` _ruleName_```*```  -> zero, one or more data values (described by the called rule) are put into a *many-valued* EAttribute.
 
-1. Grouped multiplicities, Booleans 
+1. Introducing grouped multiplicities and booleans.
 
-	Next version of _Entity_ rule, now with contained attributes:
+	We can group expressions with parentheses  (```(```, ```)```) to add a joint cardinality indicator character (see ```*```, ```?``` demonstrated above) to the complex grouped expression. Let us extend the _Entity_ rule with attributes using grouped expressions:
 	
 	```	
 	Entity:
@@ -116,19 +118,21 @@ Create an Xtext language without existing AST metamodel
 	;
 	```	
 
-	We can group expressions with parentheses  (```(```, ```)```) to add a joint cardinality indicator character (see ```*```, ```?``` demonstrated above) to the complex grouped expression. If an entity doesn't have any attributes, then the entire pair of curly braces can be omitted. Otherwise, there is one mandatory application of the ```Attribute``` rule with the resulting object put into the ```attributes``` containment reference. The first attribute is optionally followed by a number of additional attributes, each separated by a comma terminal character. 
+	 If an entity doesn't have any attributes, then the entire pair of curly braces can be omitted. Otherwise, there is one mandatory application of the ```Attribute``` rule with the resulting object put into the ```attributes``` containment reference. The first attribute is optionally followed by a number of additional attributes, each separated by a comma terminal character. 
 
 
-	A special case of the EAttribute assignment syntax for Boole-valued attributes is demonstrated in the ```'Attribute``` rule. If the 'key' keyword is found, the grouped expression (with optionality indicator ```?```) will match, setting the boolean field ```isKey``` to true.
-	* _attributeName_ ```?=``` _keyword_ -> boolean attribute set to true (but only in case this expression, including the keyword, is applied to match the text)
+	A special case of the EAttribute assignment syntax for boolean attributes is demonstrated in the ```'Attribute``` rule. If the 'key' keyword is found, the grouped expression (with optionality indicator ```?```) will match, setting the boolean field ```isKey``` to true. The syntax is the following:
+	* _attributeName_ ```?=``` _keyword_ -> the boolean attribute is set to true (but only if the _keyword_ expression matches the text).
 
-1. Cross-reference an _instance_ of a rule applied elsewhere with square brackets `[...]`.
+1. Introducing cross-references. 
+
+Cross-references can be used to reference an _instance_ of a rule applied elsewhere (i.e., an already existing object in the resulting AST) with square brackets `[...]`.
 	
-	Further refined definition of the _Entity_ rule:
+	Let us further refine the _Entity_ rule with the `key` and `isA` references:
 	
 	```
 	Entity:
-		'entity' name=ID ('isA' isA+=[Entity])*
+		'entity' name=ID key=[Attribute] ('isA' isA+=[Entity])*
 		('{'
 		(attributes+=Attribute) 
 		(',' attributes+=Attribute)*
@@ -136,11 +140,13 @@ Create an Xtext language without existing AST metamodel
 	;
 	```
 	
-	If we omit the square brackets (`isA+=Entity` instead of `isA+=[Entity]`), then we would have to apply the rule again starting with `entity` keyword, defining a new entity each time. With the square brackets, we declare that only a cross-reference is needed to a rule instance applied elsewhere: ```[``` _eClass_ `]`.
+	If we omit the square brackets (`isA+=Entity` instead of `isA+=[Entity]`), then we will have to apply the rule again starting with the `entity` keyword, defining a **new entity each time**. With the square brackets, we declare that only a cross-reference is needed to a rule instance applied elsewhere: ```[``` _eClass_ `]`.
 	
-	_Note: in this case, 'eclass' equals with a rule name, because the generated AST uses rule names as type names._
+	_Note: in this case, 'eClass' equals to a rule name, because the generated AST uses rule names as type names._
 
-1. Unordered expressions.
+1. Introducing unordered expressions.
+
+The `&` character defines an unordered list of rules, that is, they can be applied in any order. Let us extend our language with the following rules:
 
 	```
 	Relation:
@@ -158,17 +164,17 @@ Create an Xtext language without existing AST metamodel
 	;
 	```
 	
-	The '&' character defines an unordered list of the rules.
-	In this case, the following combinations are all accepted before the entity reference:
 	
-	 * one nullable
-	 * nullable one
-	 * many nullable
-	 * nullable many
-	 * one
-	 * many
+	In the case of the RelationEnding rule, due to the `&` (unordered expression) and `?` (optionality) operator, the following combinations are all accepted before the entity reference:
+	
+	 * one nullable;
+	 * nullable one;
+	 * many nullable;
+	 * nullable many;
+	 * one;
+	 * many.
  
-1. The full Xtext code
+1. Putting everything together.
 
 	```
 	grammar hu.bme.mit.mdsd.erdiagram.text.ERDiagramDsl with org.eclipse.xtext.common.Terminals
@@ -182,7 +188,7 @@ Create an Xtext language without existing AST metamodel
 	;
 
 	Entity:
-		'entity' name=ID ('isA' isA+=[Entity])*
+		'entity' name=ID key=[Attribute] ('isA' isA+=[Entity])*
 		('{'
 		attributes+=Attribute
 		(',' attributes+=Attribute)*
