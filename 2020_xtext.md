@@ -130,7 +130,7 @@ Create an Xtext language without existing AST metamodel
 
 1. Introducing cross-references. 
 
-	Cross-references can be used to reference an _instance_ of a rule applied elsewhere (i.e., an already existing object in the resulting AST) with square brackets `[...]`.
+	Cross-references can be used to reference an _instance_ of a rule applied elsewhere (i.e., an already existing object in the resulting AST) with square brackets `[...]`. Note that Xtext support cross-reference only via a *name* attribute, that is, an instance of an EClass cannot be referenced if it does not contain an attribute called *name*.
 	
 	Let us further refine the _Entity_ rule with the `key` and `isA` references:
 	
@@ -535,6 +535,7 @@ In this tutorial, we will generate a new language based on the erdiagram created
 		'{'
 			('entities' '{' entities+=Entity ( "," entities+=Entity)* '}' )?
 			('relations' '{' relations+=Relation ( "," relations+=Relation)* '}' )?'}' )?
+			('temporalAttributes' '{' temporalAttributes+=Attribute ( "," temporalAttributes+=Attribute)* '}' )?
 		'}'
 	;
 	```
