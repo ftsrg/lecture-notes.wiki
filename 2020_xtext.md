@@ -300,8 +300,9 @@ Check out the generated AST
 	
 	![AST of the text](mdsd/2016/xtext/tree-editor.png)
 
-Illustrate the difference between containment and cross-references
+Difference between containment and cross-references
 ---------------------------
+
 	To illustrate the difference between containment and cross-references, let us modify the `isA` reference of the Entity rule by removing the brackets around the referenced Entity rule.
 
 	```
@@ -313,6 +314,7 @@ Illustrate the difference between containment and cross-references
 		'}')?
 	;
 	```
+
 	Let us regenerate the infrasturcture and try how `isA` references work now. Let us try to define the _driver* entity the same way as in the previous step. What can we notice?
 
 	After this demonstration, let us restore the original state of the Entity rule and regenerate the infrastructure.
@@ -322,8 +324,11 @@ Scoping
 -------
 
 Scoping defines which elements are referable by a given cross-reference. In our language, we want to
-	1. specify the Entities from which a certain Entity can inherit from, that is, we do not want to allow self-inheritance (`isA` reference of Entity) and 
-	2. specify the Attributes that can be set as `key` in the scope of an Entity, that is, we do not want to allow that the key reference is set to the attribute to another Entity (`key` reference of Entity).
+
+	1. specify the Entities from which a certain Entity can inherit from, that is, we do not want to allow self-inheritance (`isA` reference of Entity), and 
+
+	2. specify the Attributes that can be set as `key` in the scope of an Entity, that is, we do not want to allow that the `key` reference is set to the attribute of another Entity (`key` reference of Entity).
+
 For this, we have to extend the scope provider.
 
 1. Open the scope provider:
