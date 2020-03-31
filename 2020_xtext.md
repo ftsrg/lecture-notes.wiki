@@ -300,7 +300,7 @@ Check out the generated AST
 	
 	![AST of the text](mdsd/2016/xtext/tree-editor.png)
 
-Difference between containment and cross-references
+See the difference between containment and cross-references
 ---------------------------
 
 	To illustrate the difference between containment and cross-references, let us modify the `isA` reference of the Entity rule by removing the brackets around the referenced Entity rule.
@@ -315,7 +315,7 @@ Difference between containment and cross-references
 	;
 	```
 
-	Let us regenerate the infrasturcture and try how `isA` references work now. Let us try to define the _driver* entity the same way as in the previous step. What can we notice?
+	Let us regenerate the infrastructure and try how `isA` references work now. Let us try to define the _driver_ entity the same way as in the previous example. What can we notice?
 
 	After this demonstration, let us restore the original state of the Entity rule and regenerate the infrastructure.
 
