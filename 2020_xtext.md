@@ -136,7 +136,7 @@ Create an Xtext language without existing AST metamodel
 	
 	```
 	Entity:
-		'entity' name=ID key=[Attribute] ('isA' isA+=[Entity])*
+		'entity' name=ID ('key' key=[Attribute])? ('isA' isA+=[Entity])*
 		('{'
 		(attributes+=Attribute) 
 		(',' attributes+=Attribute)*
@@ -195,7 +195,7 @@ Create an Xtext language without existing AST metamodel
 	;
 
 	Entity:
-		'entity' name=ID key=[Attribute] ('isA' isA+=[Entity])*
+		'entity' name=ID ('key' key=[Attribute])? ('isA' isA+=[Entity])*
 		('{'
 		attributes+=Attribute
 		(',' attributes+=Attribute)*
@@ -290,7 +290,7 @@ Check out the generated AST
 	one person is related with nullable many car
 	```
 
-1. Open with Simple Ecore Model Editor
+1. Open the file with the Simple Ecore Model Editor.
 
 	Right click on the file -> Open -> Open with... -> Simple Ecore Model Editor
 	
@@ -303,7 +303,7 @@ Check out the generated AST
 See the difference between containment and cross-references
 -----------------------------------------------------------
 
-To illustrate the difference between containment and cross-references, let us modify the `isA` reference of the Entity rule by removing the brackets around the referenced Entity rule.
+To illustrate the difference between containment and cross-references, let us modify the _isA_ reference of the Entity rule by removing the brackets around the referenced Entity rule.
 
 ```
 Entity:
@@ -315,7 +315,7 @@ Entity:
 ;
 ```
 
-Let us regenerate the infrastructure and try how `isA` references work now. Let us try to define the _driver_ entity the same way as in the previous example. What can we notice?
+Let us regenerate the infrastructure and try how _isA_ references work now. Let us try to define the _driver_ entity the same way as in the previous example. What can we notice?
 
 After this demonstration, let us restore the original state of the Entity rule and regenerate the infrastructure.
 
@@ -324,9 +324,9 @@ Scoping
 
 Scoping defines which elements are referable by a given cross-reference. In our language, we want to
 
-1. specify the Entities from which a certain Entity can inherit from, that is, we do not want to allow self-inheritance (`isA` reference of Entity), and 
+1. specify the Entities from which a certain Entity can inherit from, that is, we do not want to allow self-inheritance (_isA_ reference of Entity), and 
 
-2. specify the Attributes that can be set as `key` in the scope of an Entity, that is, we do not want to allow that the `key` reference is set to the Attribute of another Entity (`key` reference of Entity).
+2. specify the Attributes that can be set as _key_ in the scope of an Entity, that is, we do not want to allow that the _key_ reference is set to the Attribute of another Entity (_key_ reference of Entity).
 
 For this, we have to extend the scope provider.
 
@@ -338,65 +338,69 @@ For this, we have to extend the scope provider.
 
 1. We have to override the `getScope` method of the abstract superclass. Create the following method:
 
-	```java
-	class ERDiagramDslScopeProvider extends AbstractERDiagramDslScopeProvider {
+```java
+public class ERDiagramDslScopeProvider extends AbstractERDiagramDslScopeProvider {
 
-		override IScope getScope(EObject context, EReference reference) {
-			if (context instanceof Entity) {
-				return Scopes.scopeFor(
-					(context.eContainer as ERDiagram)
-					.entities.filter[x | x != context]
-				)
-			}
-			return super.getScope(context, reference)
+	public IScope getScope(EObject context, EReference reference) {
+		// Setting scope for the isA reference in Entity
+		if (context instanceof Entity && reference == ERDiagramDslPackage.Literals.ENTITY__IS_A) {
+			ERDiagram erDiagram = (ERDiagram) context.eContainer();
+			Collection<Entity> referrableEntities = new ArrayList<Entity>(erDiagram.getEntities());
+			referrableEntities.remove(context); // Removing itself
+			return Scopes.scopeFor(referrableEntities);
 		}
-
+		// Setting scope for the key reference in Entity
+		if (context instanceof Entity && reference == ERDiagramDslPackage.Literals.ENTITY__KEY) {
+			Entity entity = (Entity) context;
+			Collection<Attribute> referrableAttributes = new ArrayList<Attribute>(entity.getAttributes());
+			referrableAttributes.removeIf(it -> it.isIsKey() == false); // Removing not key attributes
+			return Scopes.scopeFor(referrableAttributes);
+		}
+		return super.getScope(context, reference);
 	}
-	```
+
+}
+```
 	
-	This scope restricts the objects available as endpoints for the _isA_ reference of the _Entity_ EClass. The ```Scopes``` class contains static methods to create scope descriptions from a list of EObjects.
+	This way the scope provider restricts the objects available as endpoints for the _key_ and _isA_ reference of the _Entity_ EClass. The ```Scopes``` class contains static methods to create scope descriptions from a list of EObjects.
 	
 
-1. Check out in our example (Runtime Eclipse, example.er file).
+1. Check out the new scoping in our example (Runtime Eclipse, example.er file).
 
 Validation
 ----------
 
 Static analysis is always required for any language. In this example, we want to raise an error if a cycle occurs in the inheritance graph.
 
-1. Open the validator Xtend file (ERDiagramDslValidator.xtend).
+1. Open the validator Java file (ERDiagramDslValidator.java).
 	
-1. A validation method for the given type requires the following things: `@Check` annotation, one parameter with the correct type, using the `error`, `warning` or `info` methods to create markers on the editor.
+1. A validation method for the given type requires the following things: `@Check` annotation, one parameter with the type that we want to validate and using the `error`, `warning` or `info` methods to create markers on the editor.
 
-	```java
-	class ERDiagramDslValidator extends AbstractERDiagramDslValidator {
+```java
+public class ERDiagramDslValidator extends AbstractERDiagramDslValidator {
 
-		Set<Entity> entitiesAlreadyChecked = new HashSet
-
-		@Check
-		def checkCyclicInheritance(Entity entity) {
-			checkCyclicInheritance2(entity)
-			entitiesAlreadyChecked.clear
-		}
-	
-		def checkCyclicInheritance2(Entity entity) {
-			entitiesAlreadyChecked += entity
-			for (parent : entity.isA) {
-				if (entitiesAlreadyChecked.contains(parent)) {
-					error("Cyclic inheritance is not allowed.", 						
-						ERDiagramDslPackage.Literals.ENTITY__IS_A)
-					return;
-				}
-				checkCyclicInheritance2(parent)
-			}
-		}
-	
+	@Check
+	public void checkCyclicInheritance(Entity entity) {
+		checkCyclicInheritance2(entity, new HashSet<Entity>());
 	}
-	```
+
+	private void checkCyclicInheritance2(Entity entity, Set<Entity> entitiesAlreadyChecked) {
+		entitiesAlreadyChecked.add(entity);
+		for (Entity parent : entity.getIsA()) {
+			if (entitiesAlreadyChecked.contains(parent)) {
+				error("Cyclic inheritance is not allowed.",	ERDiagramDslPackage.Literals.ENTITY__IS_A);
+				return;
+			}
+			checkCyclicInheritance2(parent, entitiesAlreadyChecked);
+		}
+	}
+	
+}
+```
 	
 	_Note: in a real project much more validation would be needed._
 
-1. Check out in our example (Runtime Eclipse, example.er file)
+1. Check out in our example (Runtime Eclipse, example.er file).
 
 Generate files on build
 -----------------------
