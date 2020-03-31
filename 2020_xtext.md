@@ -75,7 +75,7 @@ Create an Xtext language without existing AST metamodel
 
 1. Introducing enumeration rules.
 
-Special enumeration rules can be defined using the ```enum``` keyword. In this example we defined an ```enumeration type``` for representing ER attribute types:
+	Special enumeration rules can be defined using the ```enum``` keyword. In this example we defined an ```enumeration type``` for representing ER attribute types:
 
 	```
 	enum AttributeType:
@@ -88,7 +88,7 @@ Special enumeration rules can be defined using the ```enum``` keyword. In this e
 
 1. Introducing the ```ID``` terminal rule and keywords.
 
-The ```ID``` terminal rule comes from the _Terminals_ language and defines a unique identifier. Additionally, we can define terminals (or keywords) for our language between apostrophe characters. Using the ID terminal rule and additional keywords, let us define the first version of the _Entity_ rule:
+	The ```ID``` terminal rule comes from the _Terminals_ language and defines a unique identifier. Additionally, we can define terminals (or keywords) for our language between apostrophe characters. Using the ID terminal rule and additional keywords, let us define the first version of the _Entity_ rule:
 	
 	```
 	Entity:
@@ -130,7 +130,7 @@ The ```ID``` terminal rule comes from the _Terminals_ language and defines a uni
 
 1. Introducing cross-references. 
 
-Cross-references can be used to reference an _instance_ of a rule applied elsewhere (i.e., an already existing object in the resulting AST) with square brackets `[...]`.
+	Cross-references can be used to reference an _instance_ of a rule applied elsewhere (i.e., an already existing object in the resulting AST) with square brackets `[...]`.
 	
 	Let us further refine the _Entity_ rule with the `key` and `isA` references:
 	
@@ -151,7 +151,7 @@ Cross-references can be used to reference an _instance_ of a rule applied elsewh
 
 1. Introducing unordered expressions.
 
-The `&` character defines an unordered list of rules, that is, they can be applied in any order. Let us extend our language with the following rules:
+	The `&` character defines an unordered list of rules, that is, they can be applied in any order. Let us extend our language with the following rules:
 
 	```
 	Relation:
@@ -180,6 +180,8 @@ The `&` character defines an unordered list of rules, that is, they can be appli
 	 * many.
  
 1. Putting everything together.
+	
+	The full Xtext code:
 
 	```
 	grammar hu.bme.mit.mdsd.erdiagram.text.ERDiagramDsl with org.eclipse.xtext.common.Terminals
@@ -224,35 +226,35 @@ The `&` character defines an unordered list of rules, that is, they can be appli
 	```
 
 
-1. Open the Xtext Syntax Graph View
+1. Visualizing our Xtext language.
 
-	_Window->Show View->Other...->Xtext Syntax Graph_
+	Open the Xtext Syntax Graph View: _Window -> Show View -> Other... -> Xtext Syntax Graph_
 
 	![New project](mdsd/2018/xtext/syntax_graph_view.png)
 
-	In this view, you can see the graph representation of your Xtext language. It offers great help to check or understand the construction of a language.
+	In this view, you can see the graph representation of your Xtext language. It is useful to check or understand the construction of a language.
 
-Building infrastructure
+Build the infrastructure
 -----------------------
 
-When you modify your _xtext_ files, you have to build the infrastructure for your language. The following figure shows where to click to generate.
+When you modify your _Xtext_ files, you have to build the infrastructure for your language. The following figure shows where to click to generate.
 
 ![Generate infrastructure](mdsd/2016/xtext/generate_infrastructure.png)
 
-Try our new language
+Try out the language
 --------------------
 
 1. Start a runtime Eclipse.
 
-1. Create a general project
+1. Create a general project:
 
-	_New->Project...->General->Project_ Name: hu.bme.mit.mdsd.erdiagram.text.example
+	_New -> Project... -> General -> Project_ Name: hu.bme.mit.mdsd.erdiagram.text.example.
 	
 	![General Project](mdsd/2016/xtext/general_project.png)
 
-1. Create a file with 'er' extension
+1. Create a file with 'er' extension:
 
-	_New->File_ Name: example.er 
+	_New -> File_ Name: example.er.
 	
 	![General File with 'er' extension](mdsd/2016/xtext/general_file.png)
 	
@@ -260,11 +262,11 @@ Try our new language
 	
 	![Xtext nature pop-up](mdsd/2016/xtext/xtext_nature.png)
 
-1. (Optional, if you missed the pop-up window) Add Xtext nature
+1. (Optional, if you missed the pop-up window) Add Xtext nature:
 
-	Right click on project -> Configuration -> Add Xtext nature
+	Right click on project -> Configuration -> Add Xtext nature.
 
-1. Now, you can try out the language. Notice that you can use auto-completion and quick fixes as well.
+1. Now, you can try out the language. Notice that you can use auto-completion (Ctrl + Space) and quick fixes (Ctrl + 1) as well.
 
 Check out the generated AST
 ---------------------------
@@ -298,20 +300,36 @@ Check out the generated AST
 	
 	![AST of the text](mdsd/2016/xtext/tree-editor.png)
 
+Illustrate the difference between containment and cross-references
+---------------------------
+	To illustrate the difference between containment and cross-references, let us modify the `isA` reference of the Entity rule by removing the brackets around the referenced Entity rule.
 
-	
+	```
+	Entity:
+		'entity' name=ID key=[Attribute] ('isA' isA+=Entity)*
+		('{'
+		attributes+=Attribute
+		(',' attributes+=Attribute)*
+		'}')?
+	;
+	```
+	Let us regenerate the infrasturcture and try how `isA` references work now. Let us try to define the _driver* entity the same way as in the previous step. What can we notice?
+
+	After this demonstration, let us restore the original state of the Entity rule and regenerate the infrastructure.
+
+
 Scoping
 -------
 
-Scoping defines which elements are referable by a given reference. For instance, we don't want to enable self inheritance.
+Scoping defines which elements are referable by a given cross-reference. In our language, we want to _1)_ specify the Entities from which a certain Entity can inherit from, that is, we do not want to allow self-inheritance (`isA` reference of Entity) and 2) specify the Attributes that can be set as `key` in the scope of an Entity, that is, we do not want to allow that the key reference is set to the attribute to another Entity (`key` reference of Entity). For this, we have to extend the scope provider.
 
-1. Open our scope provider
+1. Open the scope provider:
 
 	![Scope Provider](mdsd/2016/xtext/scoping.png)
 
-	_Note: This is a Java class written in the Xtend language. Simple Java code is generated from Xtend files under the xtend-gen source folder (further description of the language can be found here: http://eclipse.org/xtend/)_
+	_Note: This is a Java class (since the 2.19 Xtext release) created during the first generation of the infrastructure. Prior to the 2.19 Xtext release, (by default) an Xtend class was generated, and this option can still be manually set in the mwe2 workflow definition file. If you choose to work with Xtend classes, simple Java code will be generated from them under the xtend-gen source folder (further description of the language can be found here: http://eclipse.org/xtend/)_.
 
-1. Create the following method:
+1. We have to override the `getScope` method of the abstract superclass. Create the following method:
 
 	```java
 	class ERDiagramDslScopeProvider extends AbstractERDiagramDslScopeProvider {
