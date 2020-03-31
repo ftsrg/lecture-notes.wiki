@@ -369,7 +369,7 @@ This way the scope provider restricts the objects available as endpoints for the
 Validation
 ----------
 
-Static analysis is always required for any language. In this example, we want to raise an error if a cycle occurs in the inheritance graph.
+Static analysis is always required for any language. In this example, we raise an error if a cycle occurs in the inheritance graph of Entitites.
 
 1. Open the validator Java file (ERDiagramDslValidator.java).
 	
@@ -404,6 +404,8 @@ _Note: in a real project much more validation would be needed._
 Generate files on build
 -----------------------
 
+Xtext supports automatic code generation when editing instance models. For this, we have to implement the `doGenerate` method in the `ERDiagramDslGenerator.xtend` Xtend class. Xtend provides _template expressions_, which support readable string concatenation and are very useful for writing code generators. In this example, we are going to generate SQL queries from the defined entity-relationship model that create a database schema.
+
 1. Open the ERDiagramDslGenerator.xtend file.
 
 1. Create the following method:
@@ -413,7 +415,7 @@ Generate files on build
 
 		override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
 			val diagram = resource.contents.get(0) as ERDiagram
-			fsa.generateFile('er.json', 
+			fsa.generateFile('er.sql', 
 				'''
 				{
 				"entities":[
@@ -443,7 +445,7 @@ Generate files on build
 	}
 	```
 
-	Modifying and building the example ERDiagram model calls the `doGenerate` method which generates the _er.json_ file.
+	Modifying and building the example ERDiagram model calls the `doGenerate` method which generates the _er.sql_ file.
 
 1. Check it out.
 
