@@ -303,7 +303,7 @@ Check out the generated AST
 See the difference between containment and cross-references
 -----------------------------------------------------------
 
-	To illustrate the difference between containment and cross-references, let us modify the `isA` reference of the Entity rule by removing the brackets around the referenced Entity rule.
+To illustrate the difference between containment and cross-references, let us modify the `isA` reference of the Entity rule by removing the brackets around the referenced Entity rule.
 
 	```
 	Entity:
@@ -315,9 +315,9 @@ See the difference between containment and cross-references
 	;
 	```
 
-	Let us regenerate the infrastructure and try how `isA` references work now. Let us try to define the _driver_ entity the same way as in the previous example. What can we notice?
+Let us regenerate the infrastructure and try how `isA` references work now. Let us try to define the _driver_ entity the same way as in the previous example. What can we notice?
 
-	After this demonstration, let us restore the original state of the Entity rule and regenerate the infrastructure.
+After this demonstration, let us restore the original state of the Entity rule and regenerate the infrastructure.
 
 Scoping
 -------
