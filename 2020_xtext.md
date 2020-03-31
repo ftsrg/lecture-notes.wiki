@@ -225,7 +225,6 @@ Create an Xtext language without existing AST metamodel
 	;
 	```
 
-
 1. Visualizing our Xtext language.
 
 	Open the Xtext Syntax Graph View: _Window -> Show View -> Other... -> Xtext Syntax Graph_
@@ -264,7 +263,7 @@ Try out the language
 
 1. (Optional, if you missed the pop-up window) Add Xtext nature:
 
-	Right click on project -> Configuration -> Add Xtext nature.
+	_Right click on project -> Configuration -> Add Xtext nature_.
 
 1. Now, you can try out the language. Notice that you can use auto-completion (Ctrl + Space) and quick fixes (Ctrl + 1) as well.
 
@@ -274,7 +273,7 @@ Check out the generated AST
 1. Create an example file with 'er' extension and fill it with the following content:
 
 	```
-	entity person {
+	entity person key id {
 		name : string,
 		id : int key
 	}
@@ -283,16 +282,16 @@ Check out the generated AST
 		licence : string
 	}
 	
-	entity car {
+	entity car key numberPlate {
 		numberPlate : string key
 	}
 	
-	one person is related with nullable many car
+	many person is related with nullable many car
 	```
 
 1. Open the file with the Simple Ecore Model Editor.
 
-	Right click on the file -> Open -> Open with... -> Simple Ecore Model Editor
+	_Right click on the file -> Open -> Open with... -> Simple Ecore Model Editor_
 	
 	![Open with Simple Ecore Model Editor](mdsd/2016/xtext/ecore_editor.png)
 	
@@ -404,52 +403,98 @@ _Note: in a real project much more validation would be needed._
 Generate files on build
 -----------------------
 
-Xtext supports automatic code generation when editing instance models. For this, we have to implement the `doGenerate` method in the `ERDiagramDslGenerator.xtend` Xtend class. Xtend provides _template expressions_, which support readable string concatenation and are very useful for writing code generators. In this example, we are going to generate SQL queries from the defined entity-relationship model that create a database schema.
+Xtext supports automatic code generation when editing instance models. For this, we have to implement the `doGenerate` method in the `ERDiagramDslGenerator.xtend` Xtend class. Xtend provides [_template expressions_](https://www.eclipse.org/xtend/documentation/203_xtend_expressions.html#templates), which support readable string concatenation and are very useful for writing code generators. In this example, we are going to generate SQL queries from the defined entity-relationship model that create a database schema according to (a restricted set of) [object-relational mapping](https://en.wikipedia.org/wiki/Object-relational_mapping) rules.
 
 1. Open the ERDiagramDslGenerator.xtend file.
 
-1. Create the following method:
+1. Create the following class:
 
-	```java
-	class ERDiagramDslGenerator extends AbstractGenerator {
+```java
+class ERDiagramDslGenerator extends AbstractGenerator {
 
-		override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
-			val diagram = resource.contents.get(0) as ERDiagram
-			fsa.generateFile('er.sql', 
-				'''
-				{
-				"entities":[
-					«FOR entity : diagram.entities SEPARATOR ','»
-					{ 	"name":"«entity.name»",
-						"isA":[«FOR parent : entity.isA SEPARATOR ','»"«parent.name»"«ENDFOR»],
-						"attributes":[
-							«FOR attribute : entity.attributes SEPARATOR ','»
-							{"key":«attribute.isIsKey», "name":"«attribute.name»", "type":"«attribute.type»"}
-							«ENDFOR»
-						]
-					}
+	override void doGenerate(Resource resource, IFileSystemAccess2 fsa, IGeneratorContext context) {
+		val diagram = resource.contents.get(0) as ERDiagram
+		fsa.generateFile('er.sql', '''
+			«FOR entity : diagram.entities»
+				CREATE TABLE «entity.name» (
+					«FOR attribute : entity.allAttributes SEPARATOR ', '»
+						«attribute.name» «attribute.type.transformType» «IF attribute.isIsKey»PRIMARY KEY«ENDIF»
 					«ENDFOR»
-				],
-				"relations":[
-					«FOR relation : diagram.relations SEPARATOR ','»
-					{
-						"leftEnding":	{"multiplicity":"«relation.leftEnding.multiplicity»", 	"nullable":«relation.leftEnding.nullable», 	"target":"«relation.leftEnding.target.name»"}, 
-						"rightEnding":	{"multiplicity":"«relation.rightEnding.multiplicity»", 	"nullable":«relation.rightEnding.nullable»,	"target":"«relation.rightEnding.target.name»"}
-					}
-					«ENDFOR»
-					]
-				}
-				'''
-			)
+				);
+			«ENDFOR»
+			«FOR relation : diagram.relation»
+				CREATE TABLE «relation.name» (
+					«relation.leftEndingKey.name» «relation.leftEndingKey.type.transformType»,
+					CONSTRAINT fk_«relation.leftEndingKey.name» FOREIGN KEY («relation.leftEndingKey.name»)
+						REFERENCES «relation.leftEndingEntity.name»(«relation.leftEndingKey.name»),
+					«relation.rightEndingKey.name» «relation.rightEndingKey.type.transformType»,
+					CONSTRAINT fk_«relation.rightEndingKey.name» FOREIGN KEY («relation.rightEndingKey.name»)
+						REFERENCES «relation.rightEndingEntity.name»(«relation.rightEndingKey.name»)
+				);
+			«ENDFOR»
+		'''
+		)
+	}
+	
+	private def Set<Attribute> getAllAttributes(Entity entity) {
+		val attributes = newHashSet
+		attributes += entity.attributes
+		for (parent : entity.isA) {
+			attributes += parent.allAttributes
+		}
+		return attributes
+	}
+	
+	private def transformType(AttributeType type) {
+		switch (type) {
+			case AttributeType.BOOLEAN: {
+				return 'bit'
+			}
+			case AttributeType.DATETIME: {
+				return 'datetime'
+			}
+			case AttributeType.DOUBLE: {
+				return 'real'
+			}
+			case AttributeType.INT: {
+				return 'int'
+			}
+			case AttributeType.STRING: {
+				return 'varchar(255)'
+			}
 		}
 	}
-	```
+	
+	private def getName(Relation relation) {
+		return relation.leftEnding.target.name + 'To' + relation.rightEnding.target.name
+	}
+	
+	private def getLeftEndingEntity(Relation relation) {
+		return relation.leftEnding.target
+	}
+	
+	private def getLeftEndingKey(Relation relation) {
+		return relation.leftEndingEntity.key
+	}
+	
+	private def getRightEndingEntity(Relation relation) {
+		return relation.rightEnding.target
+	}
+	
+	private def getRightEndingKey(Relation relation) {
+		return relation.rightEndingEntity.key
+	}
+	
+}
+```
 
-	Modifying and building the example ERDiagram model calls the `doGenerate` method which generates the _er.sql_ file.
+	The terminals (« ») for interpolated expression are guillemets. They can be inserted within a template using content assist (Ctrl + Space). 
 
-1. Check it out.
+	In the runtime Eclipse, the modification of the example ERDiagram model automatically calls the `doGenerate` method, which generates the _er.sql_ file.
 
-	![Scope Provider](mdsd/2016/xtext/generated-file.png)
+1. Check out the result.
+
+	![Scope Provider](mdsd/2020/xtext/generated-file.png)
 
 Create an Xtext language with existing AST metamodel
 ----------------------------------------------------
