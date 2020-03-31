@@ -321,13 +321,16 @@ Illustrate the difference between containment and cross-references
 Scoping
 -------
 
-Scoping defines which elements are referable by a given cross-reference. In our language, we want to _1)_ specify the Entities from which a certain Entity can inherit from, that is, we do not want to allow self-inheritance (`isA` reference of Entity) and 2) specify the Attributes that can be set as `key` in the scope of an Entity, that is, we do not want to allow that the key reference is set to the attribute to another Entity (`key` reference of Entity). For this, we have to extend the scope provider.
+Scoping defines which elements are referable by a given cross-reference. In our language, we want to
+	1. specify the Entities from which a certain Entity can inherit from, that is, we do not want to allow self-inheritance (`isA` reference of Entity) and 
+	2. specify the Attributes that can be set as `key` in the scope of an Entity, that is, we do not want to allow that the key reference is set to the attribute to another Entity (`key` reference of Entity).
+For this, we have to extend the scope provider.
 
 1. Open the scope provider:
 
-	![Scope Provider](mdsd/2016/xtext/scoping.png)
+	![Scope Provider](mdsd/2020/xtext/scoping.png)
 
-	_Note: This is a Java class (since the 2.19 Xtext release) created during the first generation of the infrastructure. Prior to the 2.19 Xtext release, (by default) an Xtend class was generated, and this option can still be manually set in the mwe2 workflow definition file. If you choose to work with Xtend classes, simple Java code will be generated from them under the xtend-gen source folder (further description of the language can be found here: http://eclipse.org/xtend/)_.
+	_Note: This is a Java class (since the 2.19 Xtext release) created during the first generation of the infrastructure. Prior to the 2.19 Xtext release, (by default) an Xtend class was generated, and this option can still be manually set in the mwe2 workflow definition file. If you choose to work with Xtend classes, Java code will be generated from them under the xtend-gen source folder (further description of the language can be found here: http://eclipse.org/xtend/)_.
 
 1. We have to override the `getScope` method of the abstract superclass. Create the following method:
 
