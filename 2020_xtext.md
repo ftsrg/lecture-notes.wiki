@@ -403,7 +403,7 @@ Check out in our example (Runtime Eclipse, example.er file).
 Generate files on build
 -----------------------
 
-Xtext supports automatic code generation when editing instance models. For this, we have to implement the `doGenerate` method in the `ERDiagramDslGenerator.xtend` Xtend class. Xtend provides [_template expressions_](https://www.eclipse.org/xtend/documentation/203_xtend_expressions.html#templates), which support readable string concatenation and are very useful for writing code generators. In this example, we are going to generate SQL queries from the defined entity-relationship model that create a database schema according to (a restricted set of) [object-relational mapping](https://en.wikipedia.org/wiki/Object-relational_mapping) rules.
+Xtext supports automatic code generation when editing instance models. For this, we have to implement the `doGenerate` method in the `ERDiagramDslGenerator.xtend` Xtend class. Xtend provides [template expressions](https://www.eclipse.org/xtend/documentation/203_xtend_expressions.html#templates), which support readable string concatenation and are very useful for writing code generators. In this example, we are going to generate SQL queries from the defined entity-relationship model that create a database schema according to (a restricted set of) [object-relational mapping](https://en.wikipedia.org/wiki/Object-relational_mapping) rules.
 
 1. Open the ERDiagramDslGenerator.xtend file.
 
