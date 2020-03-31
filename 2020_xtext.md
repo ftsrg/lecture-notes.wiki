@@ -539,9 +539,9 @@ In this tutorial, we will generate a new language based on the erdiagram created
 	;
 	```
 
-	As can be seen, Xtext automatically generates a grammar based on the existing EClasses, their references and their attributes. However, the definition of models according to this generated syntax is cumbersome, therefore it is highly advised to customize it.
-
-Let us examine the new constructions in a rule definition:
+	As can be seen, Xtext automatically generates a grammar based on the existing EClasses, their references and their attributes. However, the definition of models according to this generated syntax is cumbersome, therefore it is **highly advised** to customize it.
+	
+	Let us examine the new constructions in a rule definition:
 
 	```
 	RuleName returns EClass:
@@ -549,10 +549,10 @@ Let us examine the new constructions in a rule definition:
 		...
 	;
 	```
-
-1. The name of the rule does not automatically represent the EClass that is generated during the parsing of the input file. The type of the instantiated object when applying this rule can be specified using the `returns` keyword.
-
-2. Sometimes Xtext can consume rules without object instantiation (this is always denoted by a warning). In order to ensure object creation, the following action has to be added _{RuleName}_.
+	
+	1. The name of the rule does not automatically represent the EClass that is generated during the parsing of the input file. The type of the instantiated object when applying this rule can be specified using the `returns` keyword.
+	
+	2. Sometimes Xtext can consume rules without object instantiation (this is always denoted by a warning). In order to ensure object creation, the following action has to be added _{RuleName}_.
 
 References
 ==========
