@@ -325,9 +325,9 @@ Scoping
 
 Scoping defines which elements are referable by a given cross-reference. In our language, we want to
 
-	1. specify the Entities from which a certain Entity can inherit from, that is, we do not want to allow self-inheritance (`isA` reference of Entity), and 
+1. specify the Entities from which a certain Entity can inherit from, that is, we do not want to allow self-inheritance (`isA` reference of Entity), and 
 
-	2. specify the Attributes that can be set as `key` in the scope of an Entity, that is, we do not want to allow that the `key` reference is set to the attribute of another Entity (`key` reference of Entity).
+2. specify the Attributes that can be set as `key` in the scope of an Entity, that is, we do not want to allow that the `key` reference is set to the Attribute of another Entity (`key` reference of Entity).
 
 For this, we have to extend the scope provider.
 
