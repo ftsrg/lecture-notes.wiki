@@ -298,7 +298,7 @@ Check out the generated DOM
 	
 	This will show you the AST (more precisely, the DOM) parsed from the text.
 	
-	![AST of the text](mdsd/2016/xtext/tree-editor.png)
+	![AST of the text](mdsd/2020/xtext/tree-editor.png)
 
 See the difference between containment and cross-references
 -----------------------------------------------------------
