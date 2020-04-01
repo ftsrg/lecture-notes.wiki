@@ -130,7 +130,7 @@ Create an Xtext language without existing AST metamodel
 
 1. Introducing cross-references. 
 
-	Cross-references can be used to reference an _instance_ of a rule applied elsewhere (i.e., an already existing object in the resulting AST) with square brackets `[...]`. Note that Xtext support cross-reference only via a *name* attribute, that is, an instance of an EClass cannot be referenced if it does not contain an attribute called *name*.
+	Cross-references can be used to reference an _instance_ of a rule applied elsewhere (i.e., an already existing object in the resulting AST) with square brackets `[...]`. Note that Xtext supports multiple types of [cross-references](https://www.eclipse.org/Xtext/documentation/301_grammarlanguage.html). In this example, we apply cross-references via the TypeRef rule using the *name* attribute of EClasses, that is, in this case an instance of an EClass cannot be referenced if it does not contain an attribute called *name*.
 	
 	Let us further refine the _Entity_ rule with the `key` and `isA` references:
 	
@@ -267,7 +267,7 @@ Try out the language
 
 1. Now, you can try out the language. Notice that you can use auto-completion (Ctrl + Space) and quick fixes (Ctrl + 1) as well.
 
-Check out the generated AST
+Check out the generated DOM
 ---------------------------
 
 1. Create an example file with *er* extension and fill it with the following content:
@@ -361,7 +361,7 @@ public class ERDiagramDslScopeProvider extends AbstractERDiagramDslScopeProvider
 }
 ```
 
-This way the scope provider restricts the objects available as endpoints for the _key_ and _isA_ reference of the _Entity_ EClass. The ```Scopes``` class contains static methods to create scope descriptions from a list of EObjects.
+This way the scope provider restricts the objects available as endpoints for the _key_ and _isA_ reference of the _Entity_ EClass. Note that this way we ensure (although not too spectacularly) that _isA_ relations can be specified only between Entities defined in the same _ERDiagram_ model element - without such restriction, Xtext also allows references _across files_ (which can prove useful in other cases, but not here). The ```Scopes``` class contains static methods to create scope descriptions from a list of EObjects.
 
 Check out the new scoping in our example (Runtime Eclipse, example.er file).
 
@@ -488,7 +488,7 @@ class ERDiagramDslGenerator extends AbstractGenerator {
 }
 ```
 
-The terminals (« ») for interpolated expression are guillemets. They can be inserted within a template using content assist (Ctrl + Space). 
+The terminals (« ») for interpolated expression are guillemets. They can be inserted within a template using content assist (Ctrl + Space). Note that Xtend supports _extension syntax_ in the case of method calls, e.g., we can write `relation.getName()` instead of `getName(relation)`. Additionally, property accessors can be called in an abbreviated form, e.g., `relation.name` can be written instead of `relation.getName()`.
 
 In the Runtime Eclipse, the modification of the example ERDiagram model automatically calls the `doGenerate` method, which generates the _er.sql_ file.
 
@@ -553,7 +553,7 @@ In this tutorial, we will generate a new language based on the erdiagram created
 	
 	1. The name of the rule does not automatically represent the EClass that is generated during the parsing of the input file. The type of the instantiated object when applying this rule can be specified using the `returns` keyword.
 	
-	2. Sometimes Xtext can consume rules without object instantiation (this is always denoted by a warning). In order to ensure object creation, the following action has to be added _{RuleName}_.
+	2. Sometimes Xtext can consume rules without object instantiation (this is always denoted by a warning). In order to ensure object creation, the following action has to be added: _{RuleName}_.
 
 References
 ==========
