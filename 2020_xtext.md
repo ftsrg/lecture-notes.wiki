@@ -225,6 +225,8 @@ Create an Xtext language without existing AST metamodel
 	;
 	```
 
+	[▶  Watch the video  ▶](https://web.microsoftstream.com/video/a8a845e3-ee17-4820-b76c-e93ff4cc1f29)
+
 1. Visualizing our Xtext language.
 
 	Open the Xtext Syntax Graph View: _Window -> Show View -> Other... -> Xtext Syntax Graph_
@@ -233,12 +235,16 @@ Create an Xtext language without existing AST metamodel
 
 	In this view, you can see the graph representation of your Xtext language. It is useful to check or understand the construction of a language.
 
+	[▶  Watch the video  ▶](https://web.microsoftstream.com/video/0a551cf0-0ab4-42dc-95a6-fc1051fb7202)
+
 Build the infrastructure
 -----------------------
 
 When you modify your _Xtext_ files, you have to build the infrastructure for your language. The following figure shows where to click to generate.
 
 ![Generate infrastructure](mdsd/2016/xtext/generate_infrastructure.png)
+
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/abbe553d-09fa-4346-b789-ff27f75cfbd6)
 
 Try out the language
 --------------------
@@ -266,6 +272,8 @@ Try out the language
 	_Right click on project -> Configuration -> Add Xtext nature_.
 
 1. Now, you can try out the language. Notice that you can use auto-completion (Ctrl + Space) and quick fixes (Ctrl + 1) as well.
+
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/ea1105c5-4e42-4d12-a195-66fdff19afbc)
 
 Check out the generated DOM
 ---------------------------
@@ -300,6 +308,8 @@ Check out the generated DOM
 	
 	![AST of the text](mdsd/2020/xtext/tree-editor.png)
 
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/5782aa74-2c72-4276-9ed6-2b4ed3817492)
+
 See the difference between containment and cross-references
 -----------------------------------------------------------
 
@@ -318,6 +328,8 @@ Entity:
 Let us regenerate the infrastructure and try how _key_ references work now. Let us try to define the _person_ entity the same way as in the previous example. What can we notice?
 
 After this demonstration, let us restore the original state of the Entity rule and regenerate the infrastructure.
+
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/69746d19-bcfe-4bc8-92b0-e4304758a63b)
 
 Scoping
 -------
@@ -366,6 +378,8 @@ This way the scope provider restricts the objects available as endpoints for the
 
 Check out the new scoping in our example (Runtime Eclipse, example.er file).
 
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/b1955f26-74b1-48d3-9e57-c3a00d0584b1)
+
 Validation
 ----------
 
@@ -400,6 +414,8 @@ public class ERDiagramDslValidator extends AbstractERDiagramDslValidator {
 _Note: in a real project much more validation would be needed._
 
 Check out in our example (Runtime Eclipse, example.er file).
+
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/1b331dbe-8ecf-41fd-8cd8-fa29f4559a4d)
 
 Generate files on build
 -----------------------
@@ -438,7 +454,7 @@ class ERDiagramDslGenerator extends AbstractGenerator {
 		)
 	}
 	
-	// Note that in Xtent, methods can be called using the extension syntax:
+	// Note that in Xtend, methods can be called using the extension syntax:
 	// entity.getAllAttributes() or entity.allAttributes instead of getAllAttributes(entity)
 	private def Set<Attribute> getAllAttributes(Entity entity) {
 		val attributes = newHashSet
@@ -498,7 +514,9 @@ In the Runtime Eclipse, the modification of the example ERDiagram model automati
 
 Check out the result.
 
-![Scope Provider](mdsd/2020/xtext/generated-file.png)
+![Code Generation](mdsd/2020/xtext/generated-file.png)
+
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/89f193a5-c01a-43a7-b8e3-2e2119d206a2)
 
 Create an Xtext language with existing AST metamodel
 ----------------------------------------------------
@@ -558,6 +576,9 @@ In this tutorial, we will generate a new language based on the erdiagram created
 	1. The name of the rule does not automatically represent the EClass that is generated during the parsing of the input file. The type of the instantiated object when applying this rule can be specified using the `returns` keyword.
 	
 	2. Sometimes Xtext can consume rules without object instantiation (this is always denoted by a warning). In order to ensure object creation, the following action has to be added: _{RuleName}_.
+
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/e4b4ef03-def7-4a87-826d-254b0629a977)
+[▶  Watch the video  ▶](https://web.microsoftstream.com/video/7d8be937-bcbb-4570-a1fa-c5f3991986b9)
 
 References
 ==========
