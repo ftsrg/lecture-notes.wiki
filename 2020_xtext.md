@@ -130,7 +130,7 @@ Create an Xtext language without existing AST metamodel
 
 1. Introducing cross-references. 
 
-	Cross-references can be used to reference an _instance_ of a rule applied elsewhere (i.e., an already existing object in the resulting AST) with square brackets `[...]`. Note that Xtext supports multiple types of [cross-references](https://www.eclipse.org/Xtext/documentation/301_grammarlanguage.html). In this example, we apply cross-references via the TypeRef rule using the *name* attribute of EClasses, that is, in this case an instance of an EClass cannot be referenced if it does not contain an attribute called *name*.
+	Cross-references can be used to reference an _instance_ of a rule applied elsewhere (i.e., an already existing object in the resulting AST) with square brackets `[...]`. Note that Xtext supports multiple types of [cross-references](https://www.eclipse.org/Xtext/documentation/301_grammarlanguage.html). The best practice is to apply cross-references via the TypeRef rule using the *name* attribute of EClasses, that is, if we want to reference instances of an EClass, let us make sure that it contains an attribute called *name*.
 	
 	Let us further refine the _Entity_ rule with the `key` and `isA` references:
 	
