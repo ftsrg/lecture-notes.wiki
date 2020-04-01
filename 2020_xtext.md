@@ -118,19 +118,19 @@ Create an Xtext language without existing AST metamodel
 	;
 
 	Attribute:
-		name=ID ':' type=AttributeType (isKey?='key')?
+		name=ID ':' type=AttributeType (isTransient?='transient')?
 	;
 	```	
 
 	 If an entity doesn't have any attributes, then the entire pair of curly braces can be omitted. Otherwise, there is one mandatory application of the ```Attribute``` rule with the resulting object put into the ```attributes``` containment reference. The first attribute is optionally followed by a number of additional attributes, each separated by a comma terminal character. 
 
 
-	A special case of the EAttribute assignment syntax for boolean attributes is demonstrated in the ```'Attribute``` rule. If the 'key' keyword is found, the grouped expression (with optionality indicator ```?```) will match, setting the boolean field ```isKey``` to true. The syntax is the following:
+	A special case of the EAttribute assignment syntax for boolean attributes is demonstrated in the ```'Attribute``` rule. If the 'transient' keyword is found, the grouped expression (with optionality indicator ```?```) will match, setting the boolean field ```isTransient``` to true. The syntax is the following:
 	* _attributeName_ ```?=``` _keyword_ -> the boolean attribute is set to true (but only if the _keyword_ expression matches the text).
 
 1. Introducing cross-references. 
 
-	Cross-references can be used to reference an _instance_ of a rule applied elsewhere (i.e., an already existing object in the resulting AST) with square brackets `[...]`. Note that Xtext supports multiple types of [cross-references](https://www.eclipse.org/Xtext/documentation/301_grammarlanguage.html). The best practice is to apply cross-references via the TypeRef rule using the *name* attribute of EClasses, that is, if we want to reference instances of an EClass, let us make sure that it contains an attribute called *name*.
+	Cross-references can be used to reference an _instance_ of a rule applied elsewhere (i.e., an already existing object in the resulting AST) with square brackets `[...]`. Note that Xtext supports multiple types of [cross-references](https://www.eclipse.org/Xtext/documentation/301_grammarlanguage.html). The best practice is to apply cross-references via the TypeRef rule using the *name* attribute of EClasses, that is, if we want to reference instances of an EClass, make sure that it contains an attribute called *name*.
 	
 	Let us further refine the _Entity_ rule with the `key` and `isA` references:
 	
@@ -144,9 +144,9 @@ Create an Xtext language without existing AST metamodel
 	;
 	```
 	
-	If we omit the square brackets (`isA+=Entity` instead of `isA+=[Entity]`), then we will have to apply the rule again starting with the `entity` keyword, defining a **new entity each time**. With the square brackets, we declare that only a cross-reference is needed to a rule instance applied elsewhere: ```[``` _eClass_ `]`.
+	If we omit the square brackets (`isA+=Entity` instead of `isA+=[Entity]`), then we will have to apply the rule again starting with the `entity` keyword, defining a **new entity each time**. With the square brackets, we declare that only a cross-reference is needed to a rule instance applied elsewhere: ```[``` _EClass_ `]`.
 	
-	_Note: in this case, 'eClass' equals to a rule name, because the generated AST uses rule names as type names._
+	_Note: in this case, 'EClass' equals to a rule name, because the generated AST uses rule names as type names._
 
 
 1. Introducing unordered expressions.
@@ -203,7 +203,7 @@ Create an Xtext language without existing AST metamodel
 	;
 
 	Attribute:
-		name=ID ':' type=AttributeType (isKey?='key')?
+		name=ID ':' type=AttributeType (isTransient?='transient')?
 	;
 
 	enum AttributeType:
@@ -275,7 +275,7 @@ Check out the generated DOM
 	```
 	entity person key id {
 		name : string,
-		id : int key
+		id : int
 	}
 
 	entity driver isA person {
@@ -283,7 +283,8 @@ Check out the generated DOM
 	}
 	
 	entity car key numberPlate {
-		numberPlate : string key
+		numberPlate : string,
+		year : int transient
 	}
 	
 	one person is related with nullable many car
@@ -325,7 +326,7 @@ Scoping defines which elements are referable by a given cross-reference. In our 
 
 1. specify the Entities from which a certain Entity can inherit from, that is, we do not want to allow self-inheritance (_isA_ reference of Entity), and 
 
-2. specify the Attributes that can be set as _key_ in the scope of an Entity, that is, we do not want to allow that the _key_ reference is set to the Attribute of another Entity (_key_ reference of Entity).
+2. specify the (non-transient) Attributes that can be set as _key_ in the scope of an Entity, that is, we do not want to allow the _key_ reference to be set to the Attribute of another Entity (_key_ reference of Entity).
 
 For this, we have to extend the scope provider.
 
@@ -352,7 +353,7 @@ public class ERDiagramDslScopeProvider extends AbstractERDiagramDslScopeProvider
 		if (context instanceof Entity && reference == ERDiagramDslPackage.Literals.ENTITY__KEY) {
 			Entity entity = (Entity) context;
 			Collection<Attribute> referrableAttributes = new ArrayList<Attribute>(entity.getAttributes());
-			referrableAttributes.removeIf(it -> it.isIsKey() == false); // Removing not key attributes
+			referrableAttributes.removeIf(it -> it.isIsTransient()); // Removing transient attributes
 			return Scopes.scopeFor(referrableAttributes);
 		}
 		return super.getScope(context, reference);
@@ -361,7 +362,7 @@ public class ERDiagramDslScopeProvider extends AbstractERDiagramDslScopeProvider
 }
 ```
 
-This way the scope provider restricts the objects available as endpoints for the _key_ and _isA_ reference of the _Entity_ EClass. Note that this way we ensure (although not too spectacularly) that _isA_ relations can be specified only between Entities defined in the same _ERDiagram_ model element - without such restriction, Xtext also allows references _across files_ (which can prove useful in other cases, but not here). The ```Scopes``` class contains static methods to create scope descriptions from a list of EObjects.
+This way the scope provider restricts the objects available as endpoints for the _key_ and _isA_ reference of the _Entity_ EClass. Note that this way we ensure (although not too spectacularly) that _isA_ relations can be specified only between Entities defined in the same _ERDiagram_ model element - without such a restriction, Xtext also allows references _across files_ (which can prove useful in other cases, but not here). The ```Scopes``` class contains static methods to create scope descriptions from a list of EObjects.
 
 Check out the new scoping in our example (Runtime Eclipse, example.er file).
 
@@ -417,12 +418,14 @@ class ERDiagramDslGenerator extends AbstractGenerator {
 		fsa.generateFile('er.sql', '''
 			«FOR entity : diagram.entities»
 				CREATE TABLE «entity.name» (
-					«FOR attribute : entity.allAttributes SEPARATOR ', '»
-						«attribute.name» «attribute.type.transformType» «IF attribute.isIsKey»PRIMARY KEY«ENDIF»
+«««					Note that methods are called using the extension syntax, and only non-transient attributes are serialized
+					«FOR attribute : entity.allAttributes.reject[it.isTransient] SEPARATOR ', '»
+						«attribute.name» «attribute.type.transformType» «IF attribute === entity.key»PRIMARY KEY«ENDIF»
 					«ENDFOR»
 				);
 			«ENDFOR»
 			«FOR relation : diagram.relation»
+«««				Note how property accessors are used
 				CREATE TABLE «relation.name» (
 					«relation.leftEndingKey.name» «relation.leftEndingKey.type.transformType»,
 					CONSTRAINT fk_«relation.leftEndingKey.name» FOREIGN KEY («relation.leftEndingKey.name»)
@@ -445,6 +448,8 @@ class ERDiagramDslGenerator extends AbstractGenerator {
 		return attributes
 	}
 	
+	// Note that the return type specification of methods can be omitted if it can be automatically inferred
+	
 	private def transformType(AttributeType type) {
 		switch (type) {
 			case AttributeType.BOOLEAN: {
@@ -465,9 +470,7 @@ class ERDiagramDslGenerator extends AbstractGenerator {
 		}
 	}
 	
-	private def getName(Relation relation) {
-		return relation.leftEnding.target.name + 'To' + relation.rightEnding.target.name
-	}
+	private def getName(Relation relation) '''«relation.leftEndingEntity.name»To«relation.rightEndingEntity.name»'''
 	
 	private def getLeftEndingEntity(Relation relation) {
 		return relation.leftEnding.target
