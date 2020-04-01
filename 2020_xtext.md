@@ -303,11 +303,11 @@ Check out the generated DOM
 See the difference between containment and cross-references
 -----------------------------------------------------------
 
-To illustrate the difference between containment and cross-references, let us modify the _isA_ reference of the Entity rule by removing the brackets around the referenced Entity rule.
+To illustrate the difference between containment and cross-references, let us modify the _key_ reference of the Entity rule by removing the brackets around the referenced Attribute rule.
 
 ```
 Entity:
-	'entity' name=ID (key=[Attribute])? ('isA' isA+=Entity)*
+	'entity' name=ID (key=Attribute)? ('isA' isA+=[Entity])*
 	('{'
 	attributes+=Attribute
 	(',' attributes+=Attribute)*
@@ -315,7 +315,7 @@ Entity:
 ;
 ```
 
-Let us regenerate the infrastructure and try how _isA_ references work now. Let us try to define the _driver_ entity the same way as in the previous example. What can we notice?
+Let us regenerate the infrastructure and try how _key_ references work now. Let us try to define the _person_ entity the same way as in the previous example. What can we notice?
 
 After this demonstration, let us restore the original state of the Entity rule and regenerate the infrastructure.
 
