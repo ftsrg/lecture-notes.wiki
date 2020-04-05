@@ -83,7 +83,7 @@ Create an Xtext language without existing AST metamodel
 	;
 	```
 
-	Such enumeration rules are mapped to EMF enumerations in the generated AST. The key-value pairs are separated by '|' character; each pair consists of an enum literal to be generated, and a keyword to define its concrete syntax.
+	Such enumeration rules are mapped to EMF enumerations in the generated AST. The key-value pairs are separated by '|' characters; each pair consists of an enum literal to be generated, and a keyword to define its concrete syntax.
 
 
 1. Introducing the ```ID``` terminal rule and keywords.
@@ -100,7 +100,7 @@ Create an Xtext language without existing AST metamodel
 
 	Note that an attribute assignment in a rule uses the same syntax as a reference assignment. Attributes can be defined in the following ways (note that they are indeed analogous to defining containment EReferences):
 	* _attributeName_  ```=``` _ruleName_  -> one data value (described by the called rule) is put into a *single-valued* EAttribute;
-	* _attributeName_ ```+=``` _ruleName_  -> one data value (described by the called rule) is put into a *many-valued* EAttribute
+	* _attributeName_ ```+=``` _ruleName_  -> one data value (described by the called rule) is put into a *many-valued* EAttribute;
 	* _attributeName_ ```+=``` _ruleName_```*```  -> zero, one or more data values (described by the called rule) are put into a *many-valued* EAttribute.
 
 
@@ -122,15 +122,15 @@ Create an Xtext language without existing AST metamodel
 	;
 	```	
 
-	 If an entity doesn't have any attributes, then the entire pair of curly braces can be omitted. Otherwise, there is one mandatory application of the ```Attribute``` rule with the resulting object put into the ```attributes``` containment reference. The first attribute is optionally followed by a number of additional attributes, each separated by a comma terminal character. 
+	 According to the defined rule, if an entity doesn't have any attributes, then the entire pair of curly braces can be omitted. Otherwise, there is one mandatory application of the ```Attribute``` rule with the resulting object being put into the ```attributes``` containment reference. The first attribute is optionally followed by a number of additional attributes, each separated by a comma terminal character. 
 
 
-	A special case of the EAttribute assignment syntax for boolean attributes is demonstrated in the ```'Attribute``` rule. If the 'transient' keyword is found, the grouped expression (with optionality indicator ```?```) will match, setting the boolean field ```isTransient``` to true. The syntax is the following:
+	A special case of the EAttribute assignment syntax for boolean attributes is demonstrated in the ```'Attribute``` rule. If the `transient` keyword is found, the grouped expression (with optionality indicator ```?```) will match, setting the boolean field ```isTransient``` to true. The syntax is the following:
 	* _attributeName_ ```?=``` _keyword_ -> the boolean attribute is set to true (but only if the _keyword_ expression matches the text).
 
 1. Introducing cross-references. 
 
-	Cross-references can be used to reference an _instance_ of a rule applied elsewhere (i.e., an already existing object in the resulting AST) with square brackets `[...]`. Note that Xtext supports multiple types of [cross-references](https://www.eclipse.org/Xtext/documentation/301_grammarlanguage.html). The best practice is to apply cross-references via the TypeRef rule using the *name* attribute of EClasses, that is, if we want to reference instances of an EClass, make sure that it contains an attribute called *name* populated by the terminal rule ID.
+	Cross-references can be used to reference an _instance_ of a rule applied elsewhere (i.e., an already existing object in the resulting DOM) with square brackets `[...]`. Note that Xtext supports multiple types of [cross-references](https://www.eclipse.org/Xtext/documentation/301_grammarlanguage.html). The best practice is to apply cross-references via the TypeRef rule using the *name* attribute of EClasses, that is, if we want to reference instances of an EClass, make sure that it contains an attribute called *name* populated by the terminal rule ID.
 	
 	Let us further refine the _Entity_ rule with the `key` and `isA` references:
 	
