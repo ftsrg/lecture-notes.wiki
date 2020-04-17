@@ -440,7 +440,7 @@ class ERDiagramDslGenerator extends AbstractGenerator {
 					«ENDFOR»
 				);
 			«ENDFOR»
-			«FOR relation : diagram.relation»
+			«FOR relation : diagram.relations»
 				CREATE TABLE «relation.name» (
 					«relation.leftEndingKey.name» «relation.leftEndingKey.type.transformType»,
 					CONSTRAINT fk_«relation.leftEndingKey.name» FOREIGN KEY («relation.leftEndingKey.name»)
