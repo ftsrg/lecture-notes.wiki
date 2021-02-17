@@ -416,6 +416,21 @@ Introduction
 
 We will demonstrate Eclipse on a simple task. We create a Java project and then extend it to a plug-in project. After that, we import a plug-in project which puts a button on the Eclipse toolbar and configure it to print the output of our own plug-in project.
 
+Project setup
+------------
+
+The following repository contains the initial state of the laboratory https://github.com/ftsrg/mdsd-examples .
+1. Clone it.
+1. import the following projects:
+   * ``hu.bme.mit.inf.car.carbutton``
+   * ``hu.bme.mit.inf.carhandler``
+
+If needed the laboratory could be started from existing projects.
+
+
+Optional: creating java project
+------------
+
 Java project
 ------------
 
@@ -424,6 +439,11 @@ Go to **File | New | Other...**. Here you can choose any type of projects your E
 1. Name to project to ``hu.bme.mit.inf.carhandler`` and click **Finish**.
 1. Right click on the project name and choose **New | Package**. Name the package to ``hu.bme.mit.inf.cars``.
 1. Right click the package and choose **New | Class**. Name the class to ``Car``.
+
+Java developement
+------------
+
+1. Add the following attributes to the ``Car`` class.
 
     ```java
     public class Car {
