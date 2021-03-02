@@ -2,6 +2,7 @@
 ### MDSD 2021
 
 * [Eclipse basics](2016_eclipse_basics)
+* [EMF](2018_emf) (incl. advanced topics)
 
 ### MDSD 2020
 
