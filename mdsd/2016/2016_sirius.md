@@ -36,12 +36,15 @@ Viewpoint specificiation
    _Note: this is a Sirius related project type to describe a Sirius editor_
 
 1. In _odesign_ editor, add a new view point: right click on the viewpoint (in the editor) -> New -> Viewpoint. Set its **Model File Extension** property to _"erdiagram"_.
+
    ![Viewpoint added](mdsd/2016/sirius/viewpoint.png)
    
 1. Under the viewpoint, create a diagram representation (right click on the viewpoint -> New Representation -> New Diagram Representation) and set its domain class to our root metamodel class: `EntityRelationDiagram`.
+
    ![Diagram added](mdsd/2016/sirius/diagram.png)
    
     The default layer is automatically created under the diagram representation. Layers can be switch on and off while using the diagram editor. We will use only the default one.
+
    ![Layer added](mdsd/2016/sirius/layer.png)
 
 [▶  Watch the video  ▶](https://web.microsoftstream.com/video/31fd940f-f84a-4722-ac1b-b69d739317ed)
@@ -58,6 +61,7 @@ Under the default layer:
    _Note_: the `feature:` selects a structural feature (attribute or reference) from a domain class.
 
 1. Define a style for the Node (right click on the Node -> New Style -> Square). You can change its properties if you want (e.g.: light blue color, disable icon). Also note the label expression is `feature:name` by default.
+
    ![Entity + Style added](mdsd/2016/sirius/style.png)
 
    [▶  Watch the video  ▶](https://web.microsoftstream.com/video/35307d89-13fb-44a9-bc63-9ead57055f4a)
