@@ -42,6 +42,8 @@ Viewpoint specificiation
 1. Under the viewpoint, create a diagram representation (right click on the viewpoint -> New Representation -> New Diagram Representation) and set its domain class to our root metamodel class: `EntityRelationDiagram`.
 
    ![Diagram added](mdsd/2016/sirius/diagram.png)
+
+1. In the Metamodels page, add erdiagram.ecore either from registry wtih nsURI "hu.bme.mit.mdsd.erdiagram" (when the metaodell is installed), or from Workspace by selecting the file (when the metamodel is in the same eclipse instance).
    
     The default layer is automatically created under the diagram representation. Layers can be switch on and off while using the diagram editor. We will use only the default one.
 
