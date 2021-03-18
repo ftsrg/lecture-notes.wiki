@@ -43,17 +43,15 @@ Viewpoint specificiation
 
    ![Diagram added](mdsd/2016/sirius/diagram.png)
 
-1. In the Metamodels page, add erdiagram.ecore either from registry wtih nsURI "hu.bme.mit.mdsd.erdiagram" (when the metaodell is installed), or from Workspace by selecting the file (when the metamodel is in the same eclipse instance).
 
-   
 1. The default layer is automatically created under the diagram representation. Layers can be switch on and off while using the diagram editor. We will use only the default one.
 
    ![Layer added](mdsd/2016/sirius/layer.png)
 
+1. In the Metamodels page, add erdiagram.ecore either from registry with nsURI "hu.bme.mit.mdsd.erdiagram" (when the metamodel is installed), or from Workspace by selecting the file (when the metamodel is in the same eclipse instance). In this example, we are developing the views in a runtime eclipse, so select the *Add from registry* option.
+
 [▶  Watch the video  ▶](https://web.microsoftstream.com/video/31fd940f-f84a-4722-ac1b-b69d739317ed)
-
-
-
+   
 Visualizing objects
 -------------------
 
