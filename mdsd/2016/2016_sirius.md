@@ -8,7 +8,7 @@ Install Sirius
 -------------
 
 Install via update site, which you can find here: https://wiki.eclipse.org/Sirius/Update_Sites
-On the laboratory we use v3.1.4 on Mars.
+On the laboratory we use v6.4.
 
 Setup the laboratory
 --------------------
