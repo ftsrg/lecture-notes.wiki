@@ -235,8 +235,8 @@ Creating Edges
       1. Set its Java Action Id to `hu.bme.mit.mdsd.erdiagram.design.CreateRelationOperation`.
       1. Add parameters: source, target (right click on the External Java Action -> New -> External Java Action Parameter)
          * Set their properties:
-            * name: _source_, value _var:source_
-            * name: _target_, value _var:target_
+            * name: _source_, value _source_
+            * name: _target_, value _target_
             
       ![Create Relation between Entities](mdsd/2016/sirius/relation_edge_create.png)
       
