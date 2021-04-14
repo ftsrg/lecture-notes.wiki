@@ -7,7 +7,7 @@ Homepage: https://eclipse.org/Xtext/
 Install Xtext
 -------------
 
-Xtext is already installed in the provided virtual machine environment. To manually install it into a fresh Eclipse instance, add Xtext 2.20 using the releases update site: http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/
+Xtext is already installed in the provided virtual machine environment. To manually install it into a fresh Eclipse instance, add Xtext 2.24 using the releases update site: http://download.eclipse.org/modeling/tmf/xtext/updates/composite/releases/
 
 (You can find the link here for the latest Xtext release: https://eclipse.org/Xtext/download.html)
 
