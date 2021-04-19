@@ -5,7 +5,7 @@
 * [EMF](2018_emf) (incl. advanced topics)
 * [VIATRA Query](2020_vql)
 * [Sirius](2016_sirius)
-* [Xtext](2020_xtext)
+* [Xtext+Xtend](2020_xtext)
 
 ### MDSD 2020
 
