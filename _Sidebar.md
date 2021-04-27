@@ -6,6 +6,7 @@
 * [VIATRA Query](2020_vql)
 * [Sirius](2016_sirius)
 * [Xtext+Xtend](2020_xtext)
+* [M2M](2021_m2m)
 
 ### MDSD 2020
 
